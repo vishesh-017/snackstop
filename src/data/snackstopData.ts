@@ -1,0 +1,926 @@
+import type {
+  CampusLocation,
+  HowItWorksStep,
+  ManagedCampusLocation,
+  MenuCategory,
+  PaymentMethod,
+  PickupLocation,
+  PickupSlot,
+  PlatformConfig,
+  Product,
+  ProductCustomisation,
+  User,
+  Van,
+} from '../types/snackstop';
+
+export const BRAND_INFO = {
+  name: 'Swiggy SnackStop',
+  shortName: 'SnackStop',
+  tagline: 'Your campus. Your cravings. Your food on wheels.',
+  heroHeading: 'Your favourite food, just around the campus.',
+  heroSubheading:
+    'Discover nearby food vans, order ahead and pick up your favourite meals without waiting.',
+  heroImage: '/images/hero-van.jpg',
+  prototypeBadge: 'Food for Thought 2.0 • Prototype Demo',
+  disclaimer:
+    'Illustrative prototype for Swiggy Food for Thought 2.0. Locations, vans, menus, prices, pickup slots, and availability shown are demo data—not live Swiggy APIs, GPS tracking, or real food fulfilment.',
+} as const;
+
+export const DEFAULT_LOCATION_ID = 'nirma-ahmedabad';
+
+export const CAMPUS_LOCATIONS: CampusLocation[] = [
+  {
+    id: 'nirma-ahmedabad',
+    label: 'Nirma University, Ahmedabad',
+    shortLabel: 'Nirma University, Ahmedabad',
+    campusName: 'Nirma University',
+    areaDetail: 'Sarkhej-Gandhinagar Hwy, Ahmedabad',
+    pickupNote: 'Showing all campus pickup zones',
+  },
+  {
+    id: 'nirma-main-gate',
+    label: 'Nirma University, Main Gate',
+    shortLabel: 'Main Gate',
+    campusName: 'Nirma University',
+    areaDetail: 'SG Highway Entry Plaza, Ahmedabad',
+    pickupNote: 'Closest to Main Gate Bay',
+  },
+  {
+    id: 'nirma-hostel-area',
+    label: 'Nirma University, Hostel Area',
+    shortLabel: 'Hostel Area',
+    campusName: 'Nirma University',
+    areaDetail: 'Student Residences & Hostel Block, Ahmedabad',
+    pickupNote: 'Closest to Hostel Cluster',
+  },
+  {
+    id: 'nirma-canteen-side',
+    label: 'Nirma University, Canteen Side',
+    shortLabel: 'Canteen Side',
+    campusName: 'Nirma University',
+    areaDetail: 'Central Walkway & Lawns, Ahmedabad',
+    pickupNote: 'Closest to Central Lawn',
+  },
+];
+
+export const INITIAL_MANAGED_LOCATIONS: ManagedCampusLocation[] = [
+  {
+    id: 'loc-main-gate',
+    name: 'Nirma University Main Gate',
+    areaDetail: 'SG Highway Entry Gate Bay',
+    enabled: true,
+    createdAt: '2026-12-01T08:00:00.000Z',
+    updatedAt: '2026-12-01T08:00:00.000Z',
+  },
+  {
+    id: 'loc-hostel-area',
+    name: 'Nirma University Hostel Area',
+    areaDetail: 'Student Residences & Hostel Cluster Plaza',
+    enabled: true,
+    createdAt: '2026-12-01T08:00:00.000Z',
+    updatedAt: '2026-12-01T08:00:00.000Z',
+  },
+  {
+    id: 'loc-canteen-side',
+    name: 'Nirma University Canteen Side',
+    areaDetail: 'Central Walkway & Lawns',
+    enabled: true,
+    createdAt: '2026-12-01T08:00:00.000Z',
+    updatedAt: '2026-12-01T08:00:00.000Z',
+  },
+  {
+    id: 'loc-academic-block',
+    name: 'Nirma University Academic Block',
+    areaDetail: 'Engineering & Management Block Courtyard',
+    enabled: true,
+    createdAt: '2026-12-01T08:00:00.000Z',
+    updatedAt: '2026-12-01T08:00:00.000Z',
+  },
+];
+
+export const PICKUP_LOCATIONS: PickupLocation[] = [
+  {
+    id: 'nirma-main-gate',
+    label: 'Nirma University Main Gate',
+    bayHint: 'Near SG Highway Entry Gate Bay',
+  },
+  {
+    id: 'nirma-hostel-area',
+    label: 'Nirma University Hostel Area',
+    bayHint: 'Near Hostel Cluster Plaza',
+  },
+  {
+    id: 'nirma-canteen-side',
+    label: 'Nirma University Canteen Side',
+    bayHint: 'Near Central Walkway & Lawns',
+  },
+];
+
+export const OPERATOR_CAMPUS_LOCATIONS: string[] = [
+  'Nirma University Main Gate',
+  'Nirma University Hostel Area',
+  'Nirma University Canteen Side',
+  'Nirma University Academic Block',
+];
+
+export const PICKUP_SLOTS: PickupSlot[] = [
+  {
+    id: 'asap',
+    label: 'ASAP (approximately 15–20 minutes)',
+    estimateNote: 'Demo pickup estimate — prepared as soon as van confirms',
+    isDemoEstimate: true,
+  },
+  {
+    id: 'plus-15',
+    label: '15 minutes later',
+    estimateNote: 'Demo scheduled pickup window (+15 min)',
+    isDemoEstimate: true,
+  },
+  {
+    id: 'plus-30',
+    label: '30 minutes later',
+    estimateNote: 'Demo scheduled pickup window (+30 min)',
+    isDemoEstimate: true,
+  },
+];
+
+export const DEMO_PAYMENT_METHODS: {
+  id: PaymentMethod;
+  label: string;
+  hint: string;
+}[] = [
+  {
+    id: 'UPI (Demo)',
+    label: 'UPI (Demo)',
+    hint: 'Simulated instant UPI confirmation — no real payment charged',
+  },
+  {
+    id: 'Pay at Pickup',
+    label: 'Pay at Pickup',
+    hint: 'Show your pickup code and pay digitally at the van counter',
+  },
+  {
+    id: 'Cash at Pickup',
+    label: 'Cash at Pickup',
+    hint: 'Pay in cash when collecting your order from the van',
+  },
+];
+
+export const MENU_CATEGORIES: MenuCategory[] = [
+  'All Items',
+  'Frankies & Rolls',
+  'Burgers',
+  'Sandwiches',
+  'Quick Bites',
+  'Beverages',
+  'Combos',
+];
+
+export const FOOD_IMAGE_PRESETS: { label: string; path: string }[] = [
+  { label: 'Veg Frankie', path: '/images/food-veg-frankie.jpg' },
+  { label: 'Cheese Masala Frankie', path: '/images/food-cheese-frankie.jpg' },
+  { label: 'Paneer Tikka Roll', path: '/images/food-paneer-frankie.jpg' },
+  { label: 'Veg Burger', path: '/images/food-veg-burger.jpg' },
+  { label: 'Cheese Burger', path: '/images/food-cheese-burger.jpg' },
+  { label: 'Veg Grilled Sandwich', path: '/images/food-grilled-sandwich.jpg' },
+  { label: 'Cheese Corn Sandwich', path: '/images/food-cheese-corn-sandwich.jpg' },
+  { label: 'Masala Fries', path: '/images/food-masala-fries.jpg' },
+  { label: 'Punjabi Samosa', path: '/images/food-samosa.jpg' },
+  { label: 'Cold Coffee', path: '/images/food-cold-coffee.jpg' },
+  { label: 'Masala Chai', path: '/images/food-masala-chai.jpg' },
+  { label: 'Frankie + Coffee Combo', path: '/images/food-frankie-coffee-combo.jpg' },
+  { label: 'Samosa + Chai Combo', path: '/images/food-samosa-chai.jpg' },
+  { label: 'Burger + Coffee Combo', path: '/images/food-burger-coffee.jpg' },
+];
+
+export const VAN_COVER_PRESETS: { label: string; path: string }[] = [
+  { label: 'The Frankie Stop Counter', path: '/images/van-frankie.jpg' },
+  { label: 'Campus Bites Counter', path: '/images/van-burgers.jpg' },
+  { label: 'Chai & Crunch Counter', path: '/images/van-chai.jpg' },
+  { label: 'Campus Food Van', path: '/images/hero-van.jpg' },
+];
+
+export const INITIAL_USERS: User[] = [
+  {
+    id: 'student-nirma-demo',
+    userId: 'student-nirma-demo',
+    name: 'Aarav Mehta',
+    email: 'aarav.mehta@nirma.demo',
+    role: 'student',
+    accountStatus: 'Active',
+    createdAt: '2026-12-02T09:15:00.000Z',
+    campusZone: 'Nirma University, Main Gate',
+    phone: '+91 98250 11223 (Demo)',
+  },
+  {
+    id: 'student-riya-patel',
+    userId: 'student-riya-patel',
+    name: 'Riya Patel',
+    email: 'riya.patel@nirma.demo',
+    role: 'student',
+    accountStatus: 'Active',
+    createdAt: '2026-12-05T11:30:00.000Z',
+    campusZone: 'Nirma University, Hostel Area',
+    phone: '+91 98250 22334 (Demo)',
+  },
+  {
+    id: 'student-kabir-shah',
+    userId: 'student-kabir-shah',
+    name: 'Kabir Shah',
+    email: 'kabir.shah@nirma.demo',
+    role: 'student',
+    accountStatus: 'Active',
+    createdAt: '2026-12-08T14:20:00.000Z',
+    campusZone: 'Nirma University, Canteen Side',
+    phone: '+91 98250 33445 (Demo)',
+  },
+  {
+    id: 'op-frankie-stop',
+    userId: 'op-frankie-stop',
+    name: 'Rohan Desai',
+    email: 'frankiestop@snackstop.demo',
+    role: 'operator',
+    accountStatus: 'Active',
+    createdAt: '2026-11-28T10:00:00.000Z',
+    vanId: 'the-frankie-stop',
+    phone: '+91 98765 43210 (Demo)',
+  },
+  {
+    id: 'op-campus-bites',
+    userId: 'op-campus-bites',
+    name: 'Neha Joshi',
+    email: 'campusbites@snackstop.demo',
+    role: 'operator',
+    accountStatus: 'Active',
+    createdAt: '2026-11-29T10:00:00.000Z',
+    vanId: 'campus-bites',
+    phone: '+91 98765 43211 (Demo)',
+  },
+  {
+    id: 'op-chai-crunch',
+    userId: 'op-chai-crunch',
+    name: 'Vikram Solanki',
+    email: 'chaicrunch@snackstop.demo',
+    role: 'operator',
+    accountStatus: 'Active',
+    createdAt: '2026-11-30T10:00:00.000Z',
+    vanId: 'chai-and-crunch',
+    phone: '+91 98765 43212 (Demo)',
+  },
+  {
+    id: 'op-dosa-wheels',
+    userId: 'op-dosa-wheels',
+    name: 'Meera Nair',
+    email: 'dosawheels@snackstop.demo',
+    role: 'operator',
+    accountStatus: 'Pending Approval',
+    createdAt: '2026-12-16T15:45:00.000Z',
+    vanId: 'dosa-on-wheels',
+    phone: '+91 98765 43219 (Demo)',
+  },
+];
+
+export const INITIAL_PLATFORM_CONFIG: PlatformConfig = {
+  platformName: 'Swiggy SnackStop',
+  platformLogo: '/favicon.svg',
+  primaryBrandColour: '#FC8019',
+  defaultCurrency: 'INR',
+  allowStudentCancellationBeforeAccept: true,
+  maxActiveCallRequestsPerVan: 1,
+  requireVanApprovalForNewVans: true,
+  maintenanceMode: false,
+  updatedAt: '2026-12-01T08:00:00.000Z',
+  updatedBy: 'System Default',
+};
+
+export const NEARBY_VANS: Van[] = [
+  {
+    id: 'the-frankie-stop',
+    vanId: 'the-frankie-stop',
+    operatorId: 'op-frankie-stop',
+    name: 'The Frankie Stop',
+    category: 'Rolls and Frankies',
+    categories: [
+      'Frankies & Rolls',
+      'Burgers',
+      'Sandwiches',
+      'Quick Bites',
+      'Beverages',
+      'Combos',
+    ],
+    description:
+      'Hot tawa-griddled kathi rolls, loaded cheese frankies, crisp campus bites, and chilled cold coffee made to order.',
+    logo: '/favicon.svg',
+    coverImage: '/images/van-frankie.jpg',
+    image: '/images/van-frankie.jpg',
+    contactDetails: {
+      phone: '+91 98765 43210 (Demo)',
+      email: 'frankiestop@snackstop.demo',
+    },
+    operatingHours: '12 PM – 10 PM',
+    serviceWindow: '12 PM – 10 PM',
+    currentLocation: 'Nirma University Main Gate',
+    location: 'Nirma University Main Gate',
+    pickupLocationId: 'nirma-main-gate',
+    spotNote: 'Parked near Nirma University Main Gate',
+    availability: 'Open',
+    approvalStatus: 'Approved',
+    status: 'Open',
+    supportedPaymentMethods: ['UPI (Demo)', 'Pay at Pickup', 'Cash at Pickup'],
+    lastLocationUpdatedAt: '2026-12-18T08:00:00.000Z',
+    distanceMeters: 180,
+    distanceByLocation: {
+      'nirma-ahmedabad': 180,
+      'nirma-main-gate': 120,
+      'nirma-hostel-area': 260,
+      'nirma-canteen-side': 180,
+    },
+    rating: '4.6',
+    prepTime: '6–8 mins pickup',
+    isVegOnly: true,
+  },
+  {
+    id: 'campus-bites',
+    vanId: 'campus-bites',
+    operatorId: 'op-campus-bites',
+    name: 'Campus Bites',
+    category: 'Burgers and Sandwiches',
+    categories: ['Burgers', 'Sandwiches', 'Quick Bites', 'Beverages', 'Combos'],
+    description:
+      'Toasted Bombay-style grilled sandwiches, crispy veg burgers, masala fries, and student-favourite iced coffees.',
+    logo: '/favicon.svg',
+    coverImage: '/images/van-burgers.jpg',
+    image: '/images/van-burgers.jpg',
+    contactDetails: {
+      phone: '+91 98765 43211 (Demo)',
+      email: 'campusbites@snackstop.demo',
+    },
+    operatingHours: '11 AM – 9 PM',
+    serviceWindow: '11 AM – 9 PM',
+    currentLocation: 'Nirma University Canteen Side',
+    location: 'Nirma University Canteen Side',
+    pickupLocationId: 'nirma-canteen-side',
+    spotNote: 'Parked near Nirma University Canteen Side',
+    availability: 'Open',
+    approvalStatus: 'Approved',
+    status: 'Open',
+    supportedPaymentMethods: ['UPI (Demo)', 'Pay at Pickup', 'Cash at Pickup'],
+    lastLocationUpdatedAt: '2026-12-18T08:00:00.000Z',
+    distanceMeters: 350,
+    distanceByLocation: {
+      'nirma-ahmedabad': 350,
+      'nirma-main-gate': 290,
+      'nirma-hostel-area': 210,
+      'nirma-canteen-side': 350,
+    },
+    rating: '4.5',
+    prepTime: '8–10 mins pickup',
+    isVegOnly: true,
+  },
+  {
+    id: 'chai-and-crunch',
+    vanId: 'chai-and-crunch',
+    operatorId: 'op-chai-crunch',
+    name: 'Chai & Crunch',
+    category: 'Chai and Quick Snacks',
+    categories: ['Quick Bites', 'Beverages', 'Sandwiches', 'Combos'],
+    description:
+      'Steaming kulhad masala chai, hot crispy samosas, grilled sandwiches, and quick evening study-break combos.',
+    logo: '/favicon.svg',
+    coverImage: '/images/van-chai.jpg',
+    image: '/images/van-chai.jpg',
+    contactDetails: {
+      phone: '+91 98765 43212 (Demo)',
+      email: 'chaicrunch@snackstop.demo',
+    },
+    operatingHours: '4 PM – 11 PM',
+    serviceWindow: '4 PM – 11 PM',
+    currentLocation: 'Nirma University Hostel Area',
+    location: 'Nirma University Hostel Area',
+    pickupLocationId: 'nirma-hostel-area',
+    spotNote: 'Scheduled at Nirma University Hostel Area',
+    availability: 'Open',
+    approvalStatus: 'Approved',
+    status: 'Opens later',
+    supportedPaymentMethods: ['UPI (Demo)', 'Pay at Pickup', 'Cash at Pickup'],
+    lastLocationUpdatedAt: '2026-12-18T08:00:00.000Z',
+    distanceMeters: 450,
+    distanceByLocation: {
+      'nirma-ahmedabad': 450,
+      'nirma-main-gate': 480,
+      'nirma-hostel-area': 160,
+      'nirma-canteen-side': 420,
+    },
+    rating: '4.7',
+    prepTime: '4–6 mins pickup',
+    isVegOnly: true,
+  },
+  {
+    id: 'dosa-on-wheels',
+    vanId: 'dosa-on-wheels',
+    operatorId: 'op-dosa-wheels',
+    name: 'Dosa on Wheels',
+    category: 'South Indian Express',
+    categories: ['Quick Bites', 'Beverages', 'Combos'],
+    description:
+      'Freshly griddled masala dosas, idli-sambar cups, and filter coffee awaiting platform approval for campus rollout.',
+    logo: '/favicon.svg',
+    coverImage: '/images/hero-van.jpg',
+    image: '/images/hero-van.jpg',
+    contactDetails: {
+      phone: '+91 98765 43219 (Demo)',
+      email: 'dosawheels@snackstop.demo',
+    },
+    operatingHours: '8 AM – 4 PM',
+    serviceWindow: '8 AM – 4 PM',
+    currentLocation: 'Nirma University Academic Block',
+    location: 'Nirma University Academic Block',
+    pickupLocationId: 'nirma-canteen-side',
+    spotNote: 'Requested Bay near Academic Block',
+    availability: 'Closed',
+    approvalStatus: 'Pending Approval',
+    status: 'Closed',
+    supportedPaymentMethods: ['UPI (Demo)', 'Pay at Pickup'],
+    lastLocationUpdatedAt: '2026-12-16T15:45:00.000Z',
+    distanceMeters: 280,
+    rating: '4.5',
+    prepTime: '6–8 mins pickup',
+    isVegOnly: true,
+  },
+];
+
+export const FRANKIE_CUSTOMISATIONS: ProductCustomisation[] = [
+  {
+    id: 'spice-level',
+    title: 'Spice level',
+    type: 'single',
+    required: true,
+    options: [
+      { id: 'mild', label: 'Mild', priceDelta: 0, isDefault: true },
+      { id: 'medium', label: 'Medium', priceDelta: 0 },
+      { id: 'spicy', label: 'Spicy', priceDelta: 0 },
+    ],
+  },
+  {
+    id: 'extras',
+    title: 'Extra options',
+    type: 'multiple',
+    options: [
+      { id: 'extra-cheese', label: 'Extra cheese', priceDelta: 15 },
+      { id: 'extra-paneer', label: 'Extra paneer', priceDelta: 20 },
+    ],
+  },
+];
+
+export const BURGER_SANDWICH_CUSTOMISATIONS: ProductCustomisation[] = [
+  {
+    id: 'extras',
+    title: 'Extra options',
+    type: 'multiple',
+    options: [{ id: 'extra-cheese', label: 'Extra cheese', priceDelta: 15 }],
+  },
+];
+
+export const COLD_COFFEE_CUSTOMISATIONS: ProductCustomisation[] = [
+  {
+    id: 'size',
+    title: 'Size',
+    type: 'single',
+    required: true,
+    options: [
+      { id: 'regular', label: 'Regular', priceDelta: 0, isDefault: true },
+      { id: 'large', label: 'Large', priceDelta: 20 },
+    ],
+  },
+];
+
+export const VAN_MENU_PRODUCTS: Product[] = [
+  // === THE FRANKIE STOP (12 items) ===
+  {
+    id: 'tfs-veg-frankie',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Veg Frankie',
+    category: 'Frankies & Rolls',
+    price: 49,
+    isVeg: true,
+    image: '/images/food-veg-frankie.jpg',
+    tag: 'Bestseller',
+    description:
+      'Flaky griddled roti stuffed with spiced potato-veggie masala, crunchy onions, and fresh mint chutney.',
+    customisations: FRANKIE_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-cheese-masala-frankie',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Cheese Masala Frankie',
+    category: 'Frankies & Rolls',
+    price: 69,
+    isVeg: true,
+    image: '/images/food-cheese-frankie.jpg',
+    tag: 'Student Pick',
+    description:
+      'Signature masala frankie toasted golden on the tawa with melted mozzarella-cheddar blend.',
+    customisations: FRANKIE_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-paneer-tikka-frankie',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Paneer Tikka Frankie',
+    category: 'Frankies & Rolls',
+    price: 89,
+    isVeg: true,
+    image: '/images/food-paneer-frankie.jpg',
+    tag: 'High Protein',
+    description:
+      'Char-grilled tandoori paneer cubes tossed in tikka spice, pickled onions, and coriander chutney.',
+    customisations: FRANKIE_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-veg-burger',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Veg Burger',
+    category: 'Burgers',
+    price: 59,
+    isVeg: true,
+    image: '/images/food-veg-burger.jpg',
+    description:
+      'Crispy herb-potato patty layered with shredded lettuce, tomato slices, and tangy burger mayo.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-cheese-burger',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Cheese Burger',
+    category: 'Burgers',
+    price: 79,
+    isVeg: true,
+    image: '/images/food-cheese-burger.jpg',
+    description:
+      'Golden crispy veg patty topped with a double layer of melted cheddar cheese in a toasted bun.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-veg-grilled-sandwich',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Veg Grilled Sandwich',
+    category: 'Sandwiches',
+    price: 79,
+    isVeg: true,
+    image: '/images/food-grilled-sandwich.jpg',
+    description:
+      'Crisp Mumbai-style grilled sandwich packed with capsicum, cucumber, tomato, and mint chutney.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-cheese-corn-sandwich',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Cheese Corn Sandwich',
+    category: 'Sandwiches',
+    price: 89,
+    isVeg: true,
+    image: '/images/food-cheese-corn-sandwich.jpg',
+    description:
+      'Creamy sweet corn, diced bell peppers, and melted cheese toasted crisp between buttered slices.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-masala-fries',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Masala Fries',
+    category: 'Quick Bites',
+    price: 49,
+    isVeg: true,
+    image: '/images/food-masala-fries.jpg',
+    description:
+      'Hot crispy golden fries tossed in tangy chaat masala and mild peri-peri seasoning.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-samosa',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Samosa',
+    category: 'Quick Bites',
+    price: 20,
+    isVeg: true,
+    image: '/images/food-samosa.jpg',
+    description:
+      'Flaky golden pastry stuffed with spiced aloo-matar filling, served with mint & tamarind chutney.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-cold-coffee',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Cold Coffee',
+    category: 'Beverages',
+    price: 59,
+    isVeg: true,
+    image: '/images/food-cold-coffee.jpg',
+    tag: 'Campus Hit',
+    description:
+      'Chilled cafe-style thick blended coffee topped with frothy cream and chocolate drizzle.',
+    customisations: COLD_COFFEE_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-masala-chai',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Masala Chai',
+    category: 'Beverages',
+    price: 20,
+    isVeg: true,
+    image: '/images/food-masala-chai.jpg',
+    description:
+      'Freshly brewed ginger-cardamom milk tea served steaming hot in a classic clay kulhad.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'tfs-frankie-coffee-combo',
+    vanId: 'the-frankie-stop',
+    vanName: 'The Frankie Stop',
+    name: 'Frankie + Cold Coffee Combo',
+    category: 'Combos',
+    price: 99,
+    isVeg: true,
+    image: '/images/food-frankie-coffee-combo.jpg',
+    tag: 'Under ₹99',
+    description:
+      'Classic Veg Frankie paired with a chilled regular Cold Coffee — save ₹9 on your break meal.',
+    customisations: [FRANKIE_CUSTOMISATIONS[0]],
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+
+  // === CAMPUS BITES ===
+  {
+    id: 'cb-veg-burger',
+    vanId: 'campus-bites',
+    vanName: 'Campus Bites',
+    name: 'Veg Burger',
+    category: 'Burgers',
+    price: 59,
+    isVeg: true,
+    image: '/images/food-veg-burger.jpg',
+    tag: 'Bestseller',
+    description:
+      'Crunchy herb-spiced veg patty with crisp lettuce, onions, and house chipotle mayo.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cb-cheese-burger',
+    vanId: 'campus-bites',
+    vanName: 'Campus Bites',
+    name: 'Cheese Burger',
+    category: 'Burgers',
+    price: 79,
+    isVeg: true,
+    image: '/images/food-cheese-burger.jpg',
+    description:
+      'Double cheese veg burger grilled to order with crunchy pickles and toasted sesame bun.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cb-veg-grilled-sandwich',
+    vanId: 'campus-bites',
+    vanName: 'Campus Bites',
+    name: 'Veg Grilled Sandwich',
+    category: 'Sandwiches',
+    price: 79,
+    isVeg: true,
+    image: '/images/food-grilled-sandwich.jpg',
+    tag: 'Student Pick',
+    description:
+      'Crisp triple-layered grilled sandwich with fresh bell peppers, cheese & green chutney.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cb-cheese-corn-sandwich',
+    vanId: 'campus-bites',
+    vanName: 'Campus Bites',
+    name: 'Cheese Corn Sandwich',
+    category: 'Sandwiches',
+    price: 89,
+    isVeg: true,
+    image: '/images/food-cheese-corn-sandwich.jpg',
+    description:
+      'Warm butter-grilled sandwich stuffed with sweet corn, black pepper, and gooey cheese.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cb-masala-fries',
+    vanId: 'campus-bites',
+    vanName: 'Campus Bites',
+    name: 'Masala Fries',
+    category: 'Quick Bites',
+    price: 49,
+    isVeg: true,
+    image: '/images/food-masala-fries.jpg',
+    description:
+      'Golden shoestring fries dusted with spiced masala and served hot.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cb-cold-coffee',
+    vanId: 'campus-bites',
+    vanName: 'Campus Bites',
+    name: 'Cold Coffee',
+    category: 'Beverages',
+    price: 59,
+    isVeg: true,
+    image: '/images/food-cold-coffee.jpg',
+    description:
+      'Chilled thick cafe-style blended coffee topped with light cocoa.',
+    customisations: COLD_COFFEE_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cb-burger-coffee-combo',
+    vanId: 'campus-bites',
+    vanName: 'Campus Bites',
+    name: 'Burger + Cold Coffee Combo',
+    category: 'Combos',
+    price: 99,
+    isVeg: true,
+    image: '/images/food-burger-coffee.jpg',
+    tag: 'Under ₹99',
+    description:
+      'Crispy herb-patty veg burger served with a chilled cold coffee.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+
+  // === CHAI & CRUNCH ===
+  {
+    id: 'cc-samosa',
+    vanId: 'chai-and-crunch',
+    vanName: 'Chai & Crunch',
+    name: 'Samosa',
+    category: 'Quick Bites',
+    price: 20,
+    isVeg: true,
+    image: '/images/food-samosa.jpg',
+    tag: 'Fresh Batch',
+    description:
+      'Crispy hot Punjabi samosa stuffed with spiced potatoes, served with dual chutneys.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cc-masala-fries',
+    vanId: 'chai-and-crunch',
+    vanName: 'Chai & Crunch',
+    name: 'Masala Fries',
+    category: 'Quick Bites',
+    price: 49,
+    isVeg: true,
+    image: '/images/food-masala-fries.jpg',
+    description:
+      'Crunchy masala fries spiced just right for evening hostel hangouts.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cc-masala-chai',
+    vanId: 'chai-and-crunch',
+    vanName: 'Chai & Crunch',
+    name: 'Masala Chai',
+    category: 'Beverages',
+    price: 20,
+    isVeg: true,
+    image: '/images/food-masala-chai.jpg',
+    tag: 'Bestseller',
+    description:
+      'Aromatic ginger-cardamom kulhad chai brewed fresh for hostel evenings.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cc-cold-coffee',
+    vanId: 'chai-and-crunch',
+    vanName: 'Chai & Crunch',
+    name: 'Cold Coffee',
+    category: 'Beverages',
+    price: 59,
+    isVeg: true,
+    image: '/images/food-cold-coffee.jpg',
+    description: 'Smooth chilled iced coffee whipped creamy and light.',
+    customisations: COLD_COFFEE_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cc-veg-grilled-sandwich',
+    vanId: 'chai-and-crunch',
+    vanName: 'Chai & Crunch',
+    name: 'Veg Grilled Sandwich',
+    category: 'Sandwiches',
+    price: 79,
+    isVeg: true,
+    image: '/images/food-grilled-sandwich.jpg',
+    description:
+      'Toasted vegetable cheese sandwich with zesty mint-coriander spread.',
+    customisations: BURGER_SANDWICH_CUSTOMISATIONS,
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+  {
+    id: 'cc-samosa-chai-combo',
+    vanId: 'chai-and-crunch',
+    vanName: 'Chai & Crunch',
+    name: 'Samosa + Chai Combo',
+    category: 'Combos',
+    price: 49,
+    isVeg: true,
+    image: '/images/food-samosa-chai.jpg',
+    tag: 'Value Combo',
+    description:
+      'Two hot crispy samosas paired with fresh steaming masala chai.',
+    isAvailable: true,
+    approvalStatus: 'Approved',
+  },
+];
+
+export const STUDENT_FAVOURITE_IDS: string[] = [
+  'tfs-veg-frankie',
+  'tfs-cheese-masala-frankie',
+  'cb-veg-grilled-sandwich',
+  'cb-cold-coffee',
+  'cc-samosa-chai-combo',
+  'cb-burger-coffee-combo',
+];
+
+export const STUDENT_FAVOURITES: Product[] = STUDENT_FAVOURITE_IDS.map(
+  (id) => VAN_MENU_PRODUCTS.find((p) => p.id === id)!
+);
+
+export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
+  {
+    stepNumber: '01',
+    title: 'Discover a van near your campus',
+    description:
+      'See which verified food vans are parked around gates, hostels, or lawns.',
+  },
+  {
+    stepNumber: '02',
+    title: 'Browse affordable food options',
+    description:
+      'Explore student-friendly menus and quick combos tailored for campus breaks.',
+  },
+  {
+    stepNumber: '03',
+    title: 'Preorder your meal through SnackStop',
+    description:
+      'Place your order ahead from class or hostel to skip the counter rush.',
+  },
+  {
+    stepNumber: '04',
+    title: 'Pick it up directly from the van',
+    description:
+      'Walk up to the van pickup window and grab your meal fresh and hot.',
+  },
+];
+
+export const CALL_VAN_PROMO = {
+  heading: "Can't find your favourite food nearby?",
+  description:
+    'Tell us what you want and where you need it. Your requests help operators understand demand around campus.',
+  ctaLabel: 'Request a Van',
+} as const;
