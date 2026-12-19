@@ -101,7 +101,7 @@ export function StudentAuthPage() {
       setError(res.error ?? 'Could not sign in.');
       return;
     }
-    navigate('/');
+    navigate('/explore');
   };
 
   const handleOneClickOperator = (vanId: string) => {
@@ -251,7 +251,7 @@ export function StudentAuthPage() {
             </span>
             <button
               type="button"
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/explore')}
               className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 cursor-pointer"
             >
               Browse Vans
