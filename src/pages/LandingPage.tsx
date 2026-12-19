@@ -14,6 +14,7 @@ import {
 import { BRAND_INFO, HOW_IT_WORKS_STEPS } from '../data/snackstopData';
 import { SafeImage } from '../components/common/SafeImage';
 import { BrandLogo } from '../components/common/BrandLogo';
+import { useSnackStop } from '../context/useSnackStop';
 
 const CORE_FEATURES = [
   {
@@ -55,6 +56,8 @@ const CORE_FEATURES = [
 ];
 
 export function LandingPage() {
+  const { studentSession, operatorSession, adminSession } = useSnackStop();
+
   return (
     <div className="min-h-screen bg-white text-[#242424] flex flex-col">
       {/* Clean Editorial Landing Navbar (No Bag / Cart / Clutter) */}
@@ -89,13 +92,39 @@ export function LandingPage() {
             >
               Order Food
             </Link>
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FC8019] hover:bg-[#E56E0C] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
-            >
-              <LogIn className="w-4 h-4" />
-              <span>Login</span>
-            </Link>
+            {adminSession ? (
+              <Link
+                to="/admin/dashboard"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Admin Console</span>
+              </Link>
+            ) : operatorSession ? (
+              <Link
+                to="/operator/dashboard"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#242424] hover:bg-neutral-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+              >
+                <Store className="w-4 h-4 text-[#FC8019]" />
+                <span>Partner Dashboard</span>
+              </Link>
+            ) : studentSession ? (
+              <Link
+                to="/explore"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FC8019] hover:bg-[#E56E0C] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+              >
+                <span>{studentSession.name.split(' ')[0]}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FC8019] hover:bg-[#E56E0C] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Login</span>
+              </Link>
+            )}
           </div>
         </div>
       </header>
