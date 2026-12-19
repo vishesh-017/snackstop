@@ -309,7 +309,7 @@ export function OperatorDashboardPage() {
   }, [vanOrders, historyFilter]);
 
   if (!operatorSession) {
-    return <Navigate to="/operator/login" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   const runTransition = (params: {
@@ -348,7 +348,7 @@ export function OperatorDashboardPage() {
 
   const handleLogout = () => {
     logoutOperator();
-    navigate('/');
+    navigate('/login');
   };
 
   const sidebarItems: {

@@ -625,81 +625,122 @@ export function StudentAuthPage() {
             )}
           </div>
 
-          {/* Right: Active Student Recent Orders & Partner CTA */}
+          {/* Right: Active Student Recent Orders (when signed in) or Portal Guide */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="font-display text-base sm:text-lg font-extrabold text-[#242424]">
-                    Recent Orders ({activeStudent?.name ?? 'Guest'})
-                  </h2>
-                  <p className="text-xs text-neutral-500">
-                    Click any order to view live preparation milestones and
-                    pickup code.
-                  </p>
-                </div>
-                <Link
-                  to="/orders"
-                  className="text-xs font-bold text-[#FC8019] hover:underline"
-                >
-                  All Orders →
-                </Link>
-              </div>
-
-              {myOrders.length === 0 ? (
-                <div className="rounded-xl bg-[#F5F5F5] p-6 text-center space-y-2">
-                  <p className="text-sm font-bold text-[#242424]">
-                    No orders placed yet
-                  </p>
-                  <p className="text-xs text-neutral-500">
-                    Discover nearby campus food vans and place a preorder pickup
-                    order.
-                  </p>
+            {studentSession ? (
+              <div className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="font-display text-base sm:text-lg font-extrabold text-[#242424]">
+                      Recent Orders ({studentSession.name})
+                    </h2>
+                    <p className="text-xs text-neutral-500">
+                      Click any order to view live preparation milestones and
+                      pickup code.
+                    </p>
+                  </div>
                   <Link
-                    to="/"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FC8019] text-white text-xs font-bold mt-1"
+                    to="/orders"
+                    className="text-xs font-bold text-[#FC8019] hover:underline"
                   >
-                    Explore Food Vans
+                    All Orders →
                   </Link>
                 </div>
-              ) : (
-                <div className="space-y-2.5">
-                  {myOrders.slice(0, 4).map((order) => (
+
+                {myOrders.length === 0 ? (
+                  <div className="rounded-xl bg-[#F5F5F5] p-6 text-center space-y-2">
+                    <p className="text-sm font-bold text-[#242424]">
+                      No orders placed yet
+                    </p>
+                    <p className="text-xs text-neutral-500">
+                      Discover nearby campus food vans and place a preorder
+                      pickup order.
+                    </p>
                     <Link
-                      key={order.orderId}
-                      to={`/orders/${order.orderId}`}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl border border-neutral-200 hover:border-[#FC8019]/50 transition-colors"
+                      to="/explore"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FC8019] text-white text-xs font-bold mt-1"
                     >
-                      <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-xs font-extrabold text-[#242424]">
-                            {order.orderId}
-                          </span>
-                          <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadgeStyle(
-                              order.currentStatus
-                            )}`}
-                          >
-                            {order.currentStatus}
-                          </span>
-                        </div>
-                        <p className="text-xs text-neutral-600 mt-1">
-                          {order.vanName} ·{' '}
-                          {order.items.reduce((s, i) => s + i.quantity, 0)}{' '}
-                          items ·{' '}
-                          <strong className="text-[#242424]">
-                            ₹{order.totalAmount}
-                          </strong>
-                        </p>
-                      </div>
-                      <span className="text-xs font-bold text-[#FC8019] shrink-0">
-                        Track →
-                      </span>
+                      Explore Food Vans
                     </Link>
-                  ))}
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {myOrders.slice(0, 4).map((order) => (
+                      <Link
+                        key={order.orderId}
+                        to={`/orders/${order.orderId}`}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl border border-neutral-200 hover:border-[#FC8019]/50 transition-colors"
+                      >
+                        <div>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-xs font-extrabold text-[#242424]">
+                              {order.orderId}
+                            </span>
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadgeStyle(
+                                order.currentStatus
+                              )}`}
+                            >
+                              {order.currentStatus}
+                            </span>
+                          </div>
+                          <p className="text-xs text-neutral-600 mt-1">
+                            {order.vanName} ·{' '}
+                            {order.items.reduce((s, i) => s + i.quantity, 0)}{' '}
+                            items ·{' '}
+                            <strong className="text-[#242424]">
+                              ₹{order.totalAmount}
+                            </strong>
+                          </p>
+                        </div>
+                        <span className="text-xs font-bold text-[#FC8019] shrink-0">
+                          Track →
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 space-y-4">
+                <div>
+                  <h2 className="font-display text-base sm:text-lg font-extrabold text-[#242424]">
+                    Unified Campus Access
+                  </h2>
+                  <p className="text-xs text-neutral-500 mt-0.5">
+                    Choose your role tab on the left for instant one-click access
+                    to any Swiggy SnackStop portal.
+                  </p>
                 </div>
-              )}
-            </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="rounded-xl bg-[#FFF8F2] border border-[#FC8019]/20 p-3.5 space-y-1">
+                    <p className="text-xs font-extrabold text-[#FC8019]">
+                      Student
+                    </p>
+                    <p className="text-xs text-neutral-600 leading-relaxed">
+                      Browse nearby vans, customise items, and track pickup codes.
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-[#F5F5F5] border border-neutral-200 p-3.5 space-y-1">
+                    <p className="text-xs font-extrabold text-[#242424]">
+                      Operator
+                    </p>
+                    <p className="text-xs text-neutral-600 leading-relaxed">
+                      Manage incoming orders, verify codes, and view item stats.
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-[#6B21A8]/5 border border-[#6B21A8]/20 p-3.5 space-y-1">
+                    <p className="text-xs font-extrabold text-[#6B21A8]">
+                      Super Admin
+                    </p>
+                    <p className="text-xs text-neutral-600 leading-relaxed">
+                      Oversee vans, audit logs, users, and demand intelligence.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>

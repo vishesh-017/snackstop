@@ -116,12 +116,12 @@ export function AdminDashboardPage({
   }, [users, vans, orders, callRequests]);
 
   if (!adminSession) {
-    return <Navigate to="/admin/login" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   const handleLogout = () => {
     logoutAdmin();
-    navigate('/');
+    navigate('/login');
   };
 
   const navItems: {
