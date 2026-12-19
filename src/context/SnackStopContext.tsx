@@ -610,6 +610,8 @@ export function SnackStopProvider({ children }: { children: ReactNode }) {
       broadcastSync({ notifications: nextNotifs });
 
       setActiveStudentId(createdUser.userId);
+      setOperatorSession(null);
+      setAdminSession(null);
       setStudentSession({
         studentId: createdUser.userId,
         name: createdUser.name,
@@ -656,6 +658,8 @@ export function SnackStopProvider({ children }: { children: ReactNode }) {
 
       resetActionRateLimit(`student-login-${cleanEmail}`);
       setActiveStudentId(matched.userId);
+      setOperatorSession(null);
+      setAdminSession(null);
       setStudentSession({
         studentId: matched.userId,
         name: matched.name,
@@ -722,6 +726,8 @@ export function SnackStopProvider({ children }: { children: ReactNode }) {
         vanId: targetVan?.id ?? 'the-frankie-stop',
         loggedInAt: new Date().toISOString(),
       };
+      setStudentSession(null);
+      setAdminSession(null);
       setOperatorSession(session);
       setRole('operator');
       return { ok: true };
@@ -839,6 +845,8 @@ export function SnackStopProvider({ children }: { children: ReactNode }) {
       writeStorage(STORAGE_KEYS.notifications, nextNotifs);
       broadcastSync({ notifications: nextNotifs });
 
+      setStudentSession(null);
+      setAdminSession(null);
       setOperatorSession({
         operatorId: opId,
         partnerName: cleanName,
@@ -868,6 +876,8 @@ export function SnackStopProvider({ children }: { children: ReactNode }) {
         role: 'admin',
         loggedInAt: new Date().toISOString(),
       };
+      setStudentSession(null);
+      setOperatorSession(null);
       setAdminSession(session);
       setRole('admin');
     },

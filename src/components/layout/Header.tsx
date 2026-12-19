@@ -87,7 +87,13 @@ export function Header() {
           {/* Left: Logo + Location Selector (Student mode) or Portal Label */}
           <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1 md:flex-initial">
             <Link
-              to="/"
+              to={
+                isAdminRoute
+                  ? '/admin/dashboard'
+                  : isOperatorRoute
+                    ? '/operator/dashboard'
+                    : '/'
+              }
               onClick={() => {
                 if (!isPortalWorkspace) setRole('student');
               }}
@@ -240,21 +246,6 @@ export function Header() {
           {/* Right Controls */}
           {isPortalWorkspace ? (
             <div className="flex items-center gap-2.5 shrink-0">
-              <Link
-                to="/explore"
-                onClick={() => setRole('student')}
-                className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl border border-neutral-200 hover:border-[#FC8019] text-xs font-semibold text-[#242424] transition-colors"
-              >
-                Student View
-              </Link>
-              <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F5F5F5] text-xs font-bold text-[#242424]">
-                <User className="w-3.5 h-3.5 text-[#FC8019]" />
-                <span className="max-w-[140px] truncate">
-                  {isAdminRoute
-                    ? adminSession?.name
-                    : operatorSession?.partnerName}
-                </span>
-              </div>
               <button
                 type="button"
                 onClick={() => {
@@ -266,7 +257,7 @@ export function Header() {
                     navigate('/login');
                   }
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-neutral-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-xs font-bold text-[#242424] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-neutral-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-xs font-bold text-[#242424] transition-colors cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>
@@ -327,23 +318,7 @@ export function Header() {
                 </span>
               </button>
 
-              {adminSession ? (
-                <NavLink
-                  to="/admin/dashboard"
-                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#6B21A8] text-white text-xs font-bold"
-                >
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Admin</span>
-                </NavLink>
-              ) : operatorSession ? (
-                <NavLink
-                  to="/operator/dashboard"
-                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#242424] text-white text-xs font-bold"
-                >
-                  <Store className="w-4 h-4 text-[#FC8019]" />
-                  <span>Dashboard</span>
-                </NavLink>
-              ) : studentSession ? (
+              {studentSession ? (
                 <NavLink
                   to="/profile"
                   className={({ isActive }) =>
