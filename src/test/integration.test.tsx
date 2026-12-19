@@ -222,7 +222,7 @@ describe('Swiggy SnackStop End-to-End Integration', () => {
 
     const fillAdmin = await screen.findByRole(
       'button',
-      { name: /Fill Demo Admin Details/i },
+      { name: /Auto-Fill Admin Credentials/i },
       { timeout: 5000 }
     );
     fireEvent.click(fillAdmin);
@@ -238,7 +238,7 @@ describe('Swiggy SnackStop End-to-End Integration', () => {
       )
     ).toBeInTheDocument();
     expect(screen.getByTestId('admin-email').textContent).toBe(
-      'superadmin@snackstop.demo'
+      'superadmin@snackstop.in'
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'SuspendActiveStudent' }));

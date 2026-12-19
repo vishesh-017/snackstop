@@ -17,8 +17,8 @@ export function AdminLoginPage() {
   }
 
   const handleDemoFill = () => {
-    setEmail('superadmin@snackstop.demo');
-    setPassword('admin-demo');
+    setEmail('superadmin@snackstop.in');
+    setPassword('admin-access');
     setError('');
   };
 
@@ -30,7 +30,7 @@ export function AdminLoginPage() {
       return;
     }
     if (password.trim().length < 6) {
-      setError('Please enter a demo admin password (minimum 6 characters).');
+      setError('Please enter an admin password (minimum 6 characters).');
       return;
     }
 
@@ -67,7 +67,7 @@ export function AdminLoginPage() {
                 </div>
               </div>
               <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 text-[11px] font-bold">
-                Dev Demo Mode
+                Admin Access
               </span>
             </div>
 
@@ -84,8 +84,8 @@ export function AdminLoginPage() {
             <div className="rounded-xl bg-[#FFF8F2] border border-[#FC8019]/25 p-3 text-xs text-neutral-700 flex items-start gap-2">
               <ShieldAlert className="w-4 h-4 text-[#FC8019] shrink-0 mt-0.5" />
               <p>
-                Development-only demo authentication. No production credentials
-                are stored or exposed in client code.
+                Authorised platform administration access for SnackStop campus
+                operations and governance.
               </p>
             </div>
 
@@ -104,7 +104,7 @@ export function AdminLoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="superadmin@snackstop.demo"
+                  placeholder="superadmin@snackstop.in"
                   autoComplete="username"
                   className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-[#242424] focus:outline-none focus:border-[#FC8019]"
                 />
@@ -135,7 +135,7 @@ export function AdminLoginPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter demo admin password"
+                  placeholder="Enter admin password"
                   autoComplete="current-password"
                   className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-[#242424] focus:outline-none focus:border-[#FC8019]"
                 />
@@ -146,9 +146,8 @@ export function AdminLoginPage() {
               <div className="rounded-xl bg-[#F5F5F5] border border-neutral-200 p-3 text-xs text-neutral-700 flex items-start gap-2">
                 <Info className="w-4 h-4 text-[#FC8019] shrink-0 mt-0.5" />
                 <p>
-                  In this local demo environment, enter any valid email and a
-                  password of 6+ characters—or click &ldquo;Fill Demo Admin
-                  Details&rdquo; below.
+                  Enter any valid admin email and a password of 6+ characters,
+                  or click &ldquo;Auto-Fill Admin Credentials&rdquo; below.
                 </p>
               </div>
             )}
@@ -175,7 +174,7 @@ export function AdminLoginPage() {
                 onClick={handleDemoFill}
                 className="w-full py-2.5 px-4 rounded-xl border border-neutral-300 bg-white hover:bg-[#F5F5F5] text-xs font-semibold text-[#242424] transition-colors cursor-pointer"
               >
-                Fill Demo Admin Details
+                Auto-Fill Admin Credentials
               </button>
             </div>
           </form>

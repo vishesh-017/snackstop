@@ -5,7 +5,6 @@ import {
   Clock,
   MapPin,
   Minus,
-  Navigation,
   Plus,
   Search,
   ShoppingBag,
@@ -14,12 +13,11 @@ import {
   X,
 } from 'lucide-react';
 import { MENU_CATEGORIES } from '../data/snackstopData';
-import type { MenuCategory, Product, Van } from '../types/snackstop';
+import type { MenuCategory, Product } from '../types/snackstop';
 import { useSnackStop } from '../context/useSnackStop';
 import { SafeImage } from '../components/common/SafeImage';
 import { VegBadge } from '../components/common/VegBadge';
 import { ProductDetailModal } from '../components/menu/ProductDetailModal';
-import { CallVanModal } from '../components/home/CallVanModal';
 
 export function VanMenuPage() {
   const { vanId } = useParams<{ vanId: string }>();
@@ -42,7 +40,6 @@ export function VanMenuPage() {
     useState<MenuCategory>('All Items');
   const [menuSearch, setMenuSearch] = useState<string>('');
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
-  const [callModalVan, setCallModalVan] = useState<Van | null>(null);
 
   const van = vans.find((v) => v.id === vanId);
 
@@ -73,7 +70,7 @@ export function VanMenuPage() {
             Food van not found
           </h1>
           <p className="text-sm text-neutral-600">
-            We could not match this van in the current campus demo list.
+            We could not match this van in the active campus directory.
           </p>
           <Link
             to="/"
@@ -178,27 +175,14 @@ export function VanMenuPage() {
                 </span>
               </div>
 
-              <div className="pt-1 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  disabled={!isOpen}
-                  onClick={() => setCallModalVan(van)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-colors ${
-                    isOpen
-                      ? 'bg-[#242424] hover:bg-[#FC8019] text-white cursor-pointer'
-                      : 'bg-neutral-200 text-neutral-500 cursor-not-allowed'
-                  }`}
-                >
-                  <Navigation className="w-4 h-4" />
-                  CALL THE VAN
-                </button>
-                {!isOpen && (
-                  <span className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+              {!isOpen && (
+                <div className="pt-1">
+                  <span className="inline-block text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
                     Van is currently {vanAvailability.toLowerCase()} — ordering
                     paused
                   </span>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -487,11 +471,6 @@ export function VanMenuPage() {
       <ProductDetailModal
         product={activeProduct}
         onClose={() => setActiveProduct(null)}
-      />
-      <CallVanModal
-        key={callModalVan?.id ?? 'closed'}
-        van={callModalVan}
-        onClose={() => setCallModalVan(null)}
       />
     </div>
   );

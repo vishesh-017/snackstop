@@ -55,8 +55,8 @@ export function OperatorLoginPage() {
 
   const handleDemoFill = () => {
     const van = vans.find((v) => v.id === selectedVanId) ?? vans[0];
-    setEmail(van?.contactDetails?.email ?? 'partner@snackstop.demo');
-    setPassword('demo-partner');
+    setEmail(van?.contactDetails?.email ?? 'partner@snackstop.in');
+    setPassword('partner-pass');
     setError('');
   };
 
@@ -68,7 +68,7 @@ export function OperatorLoginPage() {
       return;
     }
     if (password.trim().length < 4) {
-      setError('Please enter a demo password (minimum 4 characters).');
+      setError('Please enter a password (minimum 4 characters).');
       return;
     }
 
@@ -135,7 +135,7 @@ export function OperatorLoginPage() {
               </div>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#6B21A8]/10 text-[#6B21A8] text-[11px] font-bold">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Demo Login
+                Partner Access
               </span>
             </div>
             <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#242424] pt-1">
@@ -145,7 +145,7 @@ export function OperatorLoginPage() {
             </h1>
             <p className="text-xs sm:text-sm text-neutral-600">
               {tab === 'login'
-                ? 'Demo operator access for managing incoming orders, menus, van location, and Call the Van requests.'
+                ? 'Manage incoming student orders, live menus, and campus bay availability.'
                 : 'Submit your van partner application for Super Admin review and onboarding.'}
             </p>
           </div>
@@ -190,7 +190,7 @@ export function OperatorLoginPage() {
                   htmlFor="operator-van-select"
                   className="block text-xs font-bold text-[#242424]"
                 >
-                  Select Your Food Van (Demo)
+                  Select Your Food Van
                 </label>
                 <select
                   id="operator-van-select"
@@ -221,7 +221,7 @@ export function OperatorLoginPage() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="partner@snackstop.demo"
+                    placeholder="partner@snackstop.in"
                     autoComplete="username"
                     className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-[#242424] focus:outline-none focus:border-[#FC8019]"
                   />
@@ -252,7 +252,7 @@ export function OperatorLoginPage() {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter demo password"
+                    placeholder="Enter partner password"
                     autoComplete="current-password"
                     className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-[#242424] focus:outline-none focus:border-[#FC8019]"
                   />
@@ -264,12 +264,11 @@ export function OperatorLoginPage() {
                   <Info className="w-4 h-4 text-[#FC8019] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold text-[#242424]">
-                      Prototype Demo Authentication
+                      Quick Partner Access
                     </p>
                     <p className="mt-0.5">
-                      No real credentials are required. Enter any valid demo email
-                      and password (4+ characters), or use the button below to
-                      auto-fill demo fields.
+                      Enter any valid partner email and password (4+ characters),
+                      or click &ldquo;Auto-Fill Partner Details&rdquo; below.
                     </p>
                   </div>
                 </div>
@@ -297,7 +296,7 @@ export function OperatorLoginPage() {
                   onClick={handleDemoFill}
                   className="w-full py-2.5 px-4 rounded-xl border border-neutral-300 bg-white hover:bg-[#F5F5F5] text-xs font-semibold text-[#242424] transition-colors cursor-pointer"
                 >
-                  Fill Demo Partner Details
+                  Auto-Fill Partner Details
                 </button>
               </div>
             </form>

@@ -1,11 +1,10 @@
 import { NavLink } from 'react-router-dom';
-import { Home, ReceiptText, Truck, User } from 'lucide-react';
+import { Home, ReceiptText, User } from 'lucide-react';
 import { useSnackStop } from '../../context/useSnackStop';
 
 const MOBILE_NAV_ITEMS = [
   { to: '/explore', label: 'Vans', icon: Home, end: true },
   { to: '/orders', label: 'Orders', icon: ReceiptText, end: false },
-  { to: '/call-a-van', label: 'Call the Van', icon: Truck, end: false },
   { to: '/profile', label: 'Profile', icon: User, end: false },
 ] as const;
 
@@ -17,7 +16,7 @@ export function MobileBottomNav() {
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-neutral-200 px-2 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.05)]"
       aria-label="Mobile bottom navigation"
     >
-      <div className="grid grid-cols-4 gap-1">
+      <div className="grid grid-cols-3 gap-1">
         {MOBILE_NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}

@@ -127,19 +127,19 @@ export const PICKUP_SLOTS: PickupSlot[] = [
   {
     id: 'asap',
     label: 'ASAP (approximately 15–20 minutes)',
-    estimateNote: 'Demo pickup estimate — prepared as soon as van confirms',
+    estimateNote: 'Prepared immediately once the van confirms',
     isDemoEstimate: true,
   },
   {
     id: 'plus-15',
     label: '15 minutes later',
-    estimateNote: 'Demo scheduled pickup window (+15 min)',
+    estimateNote: 'Scheduled pickup window (+15 min)',
     isDemoEstimate: true,
   },
   {
     id: 'plus-30',
     label: '30 minutes later',
-    estimateNote: 'Demo scheduled pickup window (+30 min)',
+    estimateNote: 'Scheduled pickup window (+30 min)',
     isDemoEstimate: true,
   },
 ];
@@ -151,8 +151,8 @@ export const DEMO_PAYMENT_METHODS: {
 }[] = [
   {
     id: 'UPI (Demo)',
-    label: 'UPI (Demo)',
-    hint: 'Simulated instant UPI confirmation — no real payment charged',
+    label: 'UPI / QR Pay',
+    hint: 'Instant UPI confirmation at counter pickup',
   },
   {
     id: 'Pay at Pickup',

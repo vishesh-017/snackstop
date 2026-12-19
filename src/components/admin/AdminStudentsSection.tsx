@@ -92,10 +92,10 @@ export function AdminStudentsSection() {
 
         <div className="flex items-center gap-2 text-xs">
           <span className="text-neutral-500 font-medium">
-            Active Demo Student:
+            Active Student:
           </span>
           <select
-            aria-label="Active demo student perspective"
+            aria-label="Active student perspective"
             value={activeStudentId}
             onChange={(e) => setActiveStudentId(e.target.value)}
             className="px-2.5 py-1.5 rounded-lg border border-neutral-200 bg-white font-semibold text-[#242424]"

@@ -245,18 +245,6 @@ export function Header() {
               >
                 Orders
               </NavLink>
-              <NavLink
-                to="/call-a-van"
-                className={({ isActive }) =>
-                  `px-2.5 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
-                    isActive
-                      ? 'text-[#FC8019] bg-[#FFF8F2]'
-                      : 'text-[#242424] hover:text-[#FC8019] hover:bg-[#F5F5F5]'
-                  }`
-                }
-              >
-                Call the Van
-              </NavLink>
             </nav>
 
             {/* Notifications (Student Updates) */}

@@ -58,14 +58,6 @@ export function Footer() {
                   How it works
                 </a>
               </li>
-              <li>
-                <Link
-                  to="/call-a-van"
-                  className="hover:text-[#FC8019] transition-colors"
-                >
-                  Request a campus van
-                </Link>
-              </li>
             </ul>
           </div>
 

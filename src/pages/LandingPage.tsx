@@ -5,7 +5,6 @@ import {
   Clock,
   LogIn,
   MapPin,
-  Navigation,
   ShieldCheck,
   Sparkles,
   Store,
@@ -36,10 +35,10 @@ const CORE_FEATURES = [
       'Order ahead between lectures, track preparation milestones live, and collect with a secure 4-digit pickup code.',
   },
   {
-    icon: Navigation,
-    title: 'Call the Van On-Demand',
+    icon: ShieldCheck,
+    title: 'Campus Pickup Bays & Slots',
     description:
-      'Request a food van to your campus zone and follow operator-confirmed dispatch from Accepted to Arrived.',
+      'Choose Nirma University Main Gate, Hostel Area, or Canteen Side at checkout—your van prepares and serves right at your selected bay.',
   },
   {
     icon: Store,
@@ -337,7 +336,7 @@ export function LandingPage() {
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600">
                     Accept incoming orders, verify student pickup codes, update
-                    menus, manage campus stops, and respond to Call the Van.
+                    menus, and manage campus bay availability.
                   </p>
                 </div>
                 <Link

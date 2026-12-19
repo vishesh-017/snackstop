@@ -60,8 +60,8 @@ export function AdminVansSection() {
   );
   const [operatorId, setOperatorId] = useState(operators[0]?.userId ?? '');
   const [coverImage, setCoverImage] = useState(VAN_COVER_PRESETS[0].path);
-  const [phone, setPhone] = useState('+91 98765 00000 (Demo)');
-  const [email, setEmail] = useState('newvan@snackstop.demo');
+  const [phone, setPhone] = useState('+91 98765 00000');
+  const [email, setEmail] = useState('newvan@snackstop.in');
   const [formError, setFormError] = useState('');
 
   const openAdd = () => {
@@ -76,8 +76,8 @@ export function AdminVansSection() {
     );
     setOperatorId(operators[0]?.userId ?? 'op-frankie-stop');
     setCoverImage(VAN_COVER_PRESETS[3].path);
-    setPhone('+91 98765 44444 (Demo)');
-    setEmail('partner@snackstop.demo');
+    setPhone('+91 98765 44444');
+    setEmail('partner@snackstop.in');
     setFormError('');
   };
 

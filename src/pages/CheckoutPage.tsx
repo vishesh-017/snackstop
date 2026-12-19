@@ -175,8 +175,8 @@ export function CheckoutPage() {
             Almost there. Your food is getting ready.
           </h1>
           <p className="text-sm text-neutral-500 mt-1">
-            Review your pickup order, choose your campus bay and slot, and
-            confirm in demo mode.
+            Review your items, choose your campus pickup bay and slot, and
+            confirm your order.
           </p>
         </div>
 
@@ -271,13 +271,10 @@ export function CheckoutPage() {
                       Pickup time
                     </h2>
                     <p className="text-xs text-neutral-500">
-                      Illustrative demo pickup estimates, not live kitchen timers
+                      Estimated counter pickup windows
                     </p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#6B21A8]/10 text-[#6B21A8] text-[11px] font-semibold shrink-0">
-                  Demo Estimate
-                </span>
               </div>
 
               <div className="space-y-2.5">
@@ -329,8 +326,7 @@ export function CheckoutPage() {
                     Payment method
                   </h2>
                   <p className="text-xs text-neutral-500">
-                    Demo payment options only — no real money or card details
-                    collected
+                    Choose UPI or pay directly at the van counter on pickup
                   </p>
                 </div>
               </div>
@@ -498,8 +494,7 @@ export function CheckoutPage() {
                   </span>
                 </div>
                 <p className="text-[11px] text-neutral-500">
-                  Demo checkout only — no taxes, surge charges, or real payment
-                  processing.
+                  Zero platform fees, zero taxes, and direct campus van pickup.
                 </p>
               </div>
 

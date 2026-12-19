@@ -25,8 +25,8 @@ export function OrderConfirmationPage() {
             Order confirmation not found
           </h1>
           <p className="text-sm text-neutral-600">
-            No saved demo order matches this reference. Place a preorder from
-            any campus van menu to view your confirmation.
+            No saved order matches this reference. Place a preorder from any
+            campus van menu to view your confirmation.
           </p>
           <Link
             to="/"
@@ -111,7 +111,7 @@ export function OrderConfirmationPage() {
                 <Clock className="w-4 h-4 text-[#FC8019] mt-0.5 shrink-0" />
                 <div>
                   <p className="text-xs font-semibold text-neutral-400">
-                    Selected Pickup Slot (Demo)
+                    Selected Pickup Slot
                   </p>
                   <p className="font-bold text-[#242424]">
                     {order.pickupSlot.label}

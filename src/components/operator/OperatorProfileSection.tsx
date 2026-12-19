@@ -322,7 +322,7 @@ export function OperatorProfileSection({ van }: { van: Van }) {
         {/* Supported Payment Methods */}
         <div className="space-y-2">
           <span className="block text-xs font-bold text-[#242424]">
-            Supported Payment Methods (Demo)
+            Supported Payment Methods
           </span>
           <div className="flex flex-wrap gap-3">
             {DEMO_PAYMENT_METHODS.map((m) => (

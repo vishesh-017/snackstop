@@ -66,7 +66,7 @@ export function OrderTrackingPage() {
           <p className="text-sm text-neutral-600">
             We couldn&apos;t locate order{' '}
             <span className="font-semibold text-[#242424]">{orderId}</span> in
-            saved demo orders.
+            saved orders.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link

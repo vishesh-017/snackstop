@@ -1,9 +1,6 @@
-import { useState } from 'react';
 import { MapPin, RotateCcw } from 'lucide-react';
-import type { Van } from '../../types/snackstop';
 import { useSnackStop } from '../../context/useSnackStop';
 import { VanCard } from './VanCard';
-import { CallVanModal } from './CallVanModal';
 
 export function NearbyVansSection() {
   const {
@@ -13,7 +10,6 @@ export function NearbyVansSection() {
     searchQuery,
     setSearchQuery,
   } = useSnackStop();
-  const [callModalVan, setCallModalVan] = useState<Van | null>(null);
 
   return (
     <section
@@ -61,18 +57,11 @@ export function NearbyVansSection() {
                 key={van.id}
                 van={van}
                 distanceMeters={getVanDistance(van)}
-                onCallVan={setCallModalVan}
               />
             ))}
           </div>
         )}
       </div>
-
-      <CallVanModal
-        key={callModalVan?.id ?? 'closed'}
-        van={callModalVan}
-        onClose={() => setCallModalVan(null)}
-      />
     </section>
   );
 }
