@@ -50,8 +50,8 @@ export function Header() {
 
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
-    if (routeLocation.pathname !== '/' && value.trim().length > 0) {
-      navigate('/');
+    if (routeLocation.pathname !== '/explore' && value.trim().length > 0) {
+      navigate('/explore');
     }
   };
 
@@ -220,7 +220,7 @@ export function Header() {
               aria-label="Primary navigation"
             >
               <NavLink
-                to="/"
+                to="/explore"
                 end
                 onClick={() => setRole('student')}
                 className={({ isActive }) =>
@@ -231,7 +231,7 @@ export function Header() {
                   }`
                 }
               >
-                Home
+                Vans
               </NavLink>
               <NavLink
                 to="/orders"

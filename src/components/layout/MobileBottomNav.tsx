@@ -3,7 +3,7 @@ import { Home, ReceiptText, Truck, User } from 'lucide-react';
 import { useSnackStop } from '../../context/useSnackStop';
 
 const MOBILE_NAV_ITEMS = [
-  { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/explore', label: 'Vans', icon: Home, end: true },
   { to: '/orders', label: 'Orders', icon: ReceiptText, end: false },
   { to: '/call-a-van', label: 'Call the Van', icon: Truck, end: false },
   { to: '/profile', label: 'Profile', icon: User, end: false },
@@ -24,7 +24,7 @@ export function MobileBottomNav() {
             to={to}
             end={end}
             onClick={() => {
-              if (to === '/') setRole('student');
+              if (to === '/explore') setRole('student');
             }}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-semibold transition-colors ${

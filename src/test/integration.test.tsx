@@ -37,12 +37,6 @@ describe('Swiggy SnackStop End-to-End Integration', () => {
 
     // 2. Navigate to Student Home (/explore) & open The Frankie Stop menu
     fireEvent.click(screen.getByRole('button', { name: /Browse Vans/i }));
-    const exploreVansLinks = await screen.findAllByRole(
-      'link',
-      { name: /Explore Campus Vans|Explore Vans|Order Food/i },
-      { timeout: 5000 }
-    );
-    fireEvent.click(exploreVansLinks[0]);
     const frankieMenus = await screen.findAllByRole(
       'link',
       { name: /View Menu/i },
