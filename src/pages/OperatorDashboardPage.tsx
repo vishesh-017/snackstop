@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
+  BarChart3,
   Bell,
   CheckCheck,
   CheckCircle2,
@@ -43,6 +44,7 @@ import { OperatorIntelligenceSection } from '../components/operator/OperatorInte
 
 type OperatorNavTab =
   | 'dashboard'
+  | 'statistics'
   | 'intelligence'
   | 'incoming-orders'
   | 'active-orders'
@@ -200,6 +202,107 @@ export function OperatorDashboardPage() {
     };
   }, [vanOrders, incomingOrders.length]);
 
+  const detailedStats = useMemo(() => {
+    const valid = vanOrders.filter(
+      (o) =>
+        o.currentStatus !== 'Order Rejected' &&
+        o.currentStatus !== 'Order Cancelled'
+    );
+    const grossRevenue = valid.reduce((sum, o) => sum + o.totalAmount, 0);
+    const collectedRevenue = vanOrders
+      .filter(
+        (o) =>
+          o.currentStatus === 'Completed' || o.currentStatus === 'Picked Up'
+      )
+      .reduce((sum, o) => sum + o.totalAmount, 0);
+    const avgOrderValue =
+      valid.length > 0 ? Math.round(grossRevenue / valid.length) : 0;
+
+    const paymentMap = new Map<
+      string,
+      { label: string; count: number; amount: number }
+    >();
+    const itemMap = new Map<
+      string,
+      { name: string; units: number; revenue: number; orders: number }
+    >();
+    const locationMap = new Map<
+      string,
+      { label: string; count: number; amount: number }
+    >();
+    const statusMap = new Map<OrderStatus, number>();
+
+    let totalUnitsSold = 0;
+
+    for (const ord of vanOrders) {
+      statusMap.set(
+        ord.currentStatus,
+        (statusMap.get(ord.currentStatus) ?? 0) + 1
+      );
+    }
+
+    for (const ord of valid) {
+      const payLabel =
+        ord.paymentMethod === 'UPI (Demo)' ? 'UPI / QR Pay' : ord.paymentMethod;
+      const payRow = paymentMap.get(payLabel) ?? {
+        label: payLabel,
+        count: 0,
+        amount: 0,
+      };
+      payRow.count += 1;
+      payRow.amount += ord.totalAmount;
+      paymentMap.set(payLabel, payRow);
+
+      const locLabel = ord.pickupLocation?.label || 'Campus Bay';
+      const locRow = locationMap.get(locLabel) ?? {
+        label: locLabel,
+        count: 0,
+        amount: 0,
+      };
+      locRow.count += 1;
+      locRow.amount += ord.totalAmount;
+      locationMap.set(locLabel, locRow);
+
+      const seenInOrder = new Set<string>();
+      for (const item of ord.items) {
+        totalUnitsSold += item.quantity;
+        const key = item.productName;
+        const itemRow = itemMap.get(key) ?? {
+          name: key,
+          units: 0,
+          revenue: 0,
+          orders: 0,
+        };
+        itemRow.units += item.quantity;
+        itemRow.revenue += item.lineTotal;
+        if (!seenInOrder.has(key)) {
+          itemRow.orders += 1;
+          seenInOrder.add(key);
+        }
+        itemMap.set(key, itemRow);
+      }
+    }
+
+    return {
+      totalOrders: vanOrders.length,
+      validOrdersCount: valid.length,
+      grossRevenue,
+      collectedRevenue,
+      avgOrderValue,
+      totalUnitsSold,
+      paymentBreakdown: Array.from(paymentMap.values()).sort(
+        (a, b) => b.amount - a.amount
+      ),
+      itemBreakdown: Array.from(itemMap.values()).sort(
+        (a, b) => b.revenue - a.revenue
+      ),
+      locationBreakdown: Array.from(locationMap.values()).sort(
+        (a, b) => b.amount - a.amount
+      ),
+      statusBreakdown: Array.from(statusMap.entries()),
+    };
+  }, [vanOrders]);
+
   const filteredHistoryOrders = useMemo(() => {
     if (historyFilter === 'all') return vanOrders;
     return vanOrders.filter((o) => o.currentStatus === historyFilter);
@@ -255,6 +358,7 @@ export function OperatorDashboardPage() {
     badge?: number;
   }[] = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'statistics', label: 'Statistics', icon: BarChart3 },
     { id: 'intelligence', label: 'Intelligence', icon: Sparkles },
     {
       id: 'incoming-orders',
@@ -691,6 +795,271 @@ export function OperatorDashboardPage() {
                         />
                       ))}
                     </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Compact Statistics & Payment Summary inside Dashboard */}
+              <div className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 className="font-display text-base sm:text-lg font-extrabold text-[#242424]">
+                      Sales, Payment &amp; Item Statistics
+                    </h2>
+                    <p className="text-xs text-neutral-500">
+                      Gross Value: <strong className="text-[#242424]">₹{detailedStats.grossRevenue}</strong> ·
+                      Collected: <strong className="text-[#0F8A45]">₹{detailedStats.collectedRevenue}</strong> ·
+                      Avg Order: <strong className="text-[#242424]">₹{detailedStats.avgOrderValue}</strong> ·
+                      Units Sold: <strong className="text-[#242424]">{detailedStats.totalUnitsSold}</strong>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('statistics')}
+                    className="text-xs font-bold text-[#FC8019] hover:underline shrink-0 cursor-pointer"
+                  >
+                    Full statistics →
+                  </button>
+                </div>
+
+                {detailedStats.paymentBreakdown.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {detailedStats.paymentBreakdown.map((pay) => (
+                      <div
+                        key={pay.label}
+                        className="rounded-xl bg-[#F5F5F5]/80 border border-neutral-200/80 p-3 flex items-center justify-between"
+                      >
+                        <div>
+                          <p className="text-xs font-bold text-[#242424]">
+                            {pay.label}
+                          </p>
+                          <p className="text-[11px] text-neutral-500">
+                            {pay.count} {pay.count === 1 ? 'order' : 'orders'}
+                          </p>
+                        </div>
+                        <span className="font-display text-base font-extrabold text-[#FC8019]">
+                          ₹{pay.amount}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* DETAILED STATISTICS COLUMN */}
+          {activeTab === 'statistics' && (
+            <div className="space-y-6">
+              <div>
+                <h2 className="font-display text-xl font-extrabold text-[#242424]">
+                  Detailed Sales, Payments &amp; Item Statistics
+                </h2>
+                <p className="text-xs sm:text-sm text-neutral-500">
+                  Complete breakdown of revenue, payment methods, ordered items,
+                  and campus pickup bays for {currentVan.name}.
+                </p>
+              </div>
+
+              {/* Financial KPI Row */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <StatCard
+                  label="Total Orders"
+                  value={String(detailedStats.totalOrders)}
+                  accent="charcoal"
+                />
+                <StatCard
+                  label="Gross Order Value"
+                  value={`₹${detailedStats.grossRevenue}`}
+                  accent="orange"
+                />
+                <StatCard
+                  label="Collected Revenue"
+                  value={`₹${detailedStats.collectedRevenue}`}
+                  accent="green"
+                />
+                <StatCard
+                  label="Avg Order Value"
+                  value={`₹${detailedStats.avgOrderValue}`}
+                  accent="purple"
+                />
+              </div>
+
+              {/* Payment Methods & Campus Bays */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
+                  <h3 className="font-display text-base font-extrabold text-[#242424]">
+                    Payment Methods Breakdown
+                  </h3>
+                  {detailedStats.paymentBreakdown.length === 0 ? (
+                    <p className="text-xs text-neutral-500">
+                      No payment records yet for {currentVan.name}.
+                    </p>
+                  ) : (
+                    <div className="space-y-3">
+                      {detailedStats.paymentBreakdown.map((pay) => {
+                        const pct =
+                          detailedStats.grossRevenue > 0
+                            ? Math.round(
+                                (pay.amount / detailedStats.grossRevenue) * 100
+                              )
+                            : 0;
+                        return (
+                          <div key={pay.label} className="space-y-1.5">
+                            <div className="flex items-center justify-between text-xs">
+                              <span className="font-bold text-[#242424]">
+                                {pay.label}{' '}
+                                <span className="text-neutral-500 font-normal">
+                                  ({pay.count} orders)
+                                </span>
+                              </span>
+                              <span className="font-extrabold text-[#242424]">
+                                ₹{pay.amount} ({pct}%)
+                              </span>
+                            </div>
+                            <div className="h-2 rounded-full bg-[#F5F5F5] overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-[#FC8019]"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
+                  <h3 className="font-display text-base font-extrabold text-[#242424]">
+                    Campus Bay Performance
+                  </h3>
+                  {detailedStats.locationBreakdown.length === 0 ? (
+                    <p className="text-xs text-neutral-500">
+                      No pickup bay activity recorded yet.
+                    </p>
+                  ) : (
+                    <div className="space-y-3">
+                      {detailedStats.locationBreakdown.map((loc) => {
+                        const pct =
+                          detailedStats.grossRevenue > 0
+                            ? Math.round(
+                                (loc.amount / detailedStats.grossRevenue) * 100
+                              )
+                            : 0;
+                        return (
+                          <div key={loc.label} className="space-y-1.5">
+                            <div className="flex items-center justify-between text-xs">
+                              <span className="font-bold text-[#242424]">
+                                {loc.label}{' '}
+                                <span className="text-neutral-500 font-normal">
+                                  ({loc.count} orders)
+                                </span>
+                              </span>
+                              <span className="font-extrabold text-[#242424]">
+                                ₹{loc.amount} ({pct}%)
+                              </span>
+                            </div>
+                            <div className="h-2 rounded-full bg-[#F5F5F5] overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-[#242424]"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Item-wise Sales Table */}
+              <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+                <div className="px-5 py-4 border-b border-neutral-200 flex items-center justify-between">
+                  <h3 className="font-display text-base font-extrabold text-[#242424]">
+                    Item-Wise Sales &amp; Units ({detailedStats.totalUnitsSold}{' '}
+                    units total)
+                  </h3>
+                </div>
+                {detailedStats.itemBreakdown.length === 0 ? (
+                  <div className="p-8 text-center text-xs text-neutral-500">
+                    No item sales recorded yet.
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-sm">
+                      <thead>
+                        <tr className="border-b border-neutral-200 bg-[#F5F5F5]/80 text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                          <th className="py-3 px-4">Food Item</th>
+                          <th className="py-3 px-4">Orders</th>
+                          <th className="py-3 px-4">Units Sold</th>
+                          <th className="py-3 px-4">Revenue</th>
+                          <th className="py-3 px-4 text-right">Revenue Share</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-neutral-100 text-xs">
+                        {detailedStats.itemBreakdown.map((item) => {
+                          const share =
+                            detailedStats.grossRevenue > 0
+                              ? Math.round(
+                                  (item.revenue / detailedStats.grossRevenue) *
+                                    100
+                                )
+                              : 0;
+                          return (
+                            <tr
+                              key={item.name}
+                              className="hover:bg-[#FFF8F2]/40"
+                            >
+                              <td className="py-3 px-4 font-bold text-[#242424]">
+                                {item.name}
+                              </td>
+                              <td className="py-3 px-4 text-neutral-600">
+                                {item.orders}
+                              </td>
+                              <td className="py-3 px-4 font-semibold text-[#242424]">
+                                {item.units}
+                              </td>
+                              <td className="py-3 px-4 font-extrabold text-[#FC8019]">
+                                ₹{item.revenue}
+                              </td>
+                              <td className="py-3 px-4 text-right font-semibold text-neutral-600">
+                                {share}%
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+
+              {/* Order Status Breakdown */}
+              <div className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-3">
+                <h3 className="font-display text-base font-extrabold text-[#242424]">
+                  Order Status Distribution
+                </h3>
+                <div className="flex flex-wrap gap-2.5">
+                  {detailedStats.statusBreakdown.length === 0 ? (
+                    <p className="text-xs text-neutral-500">
+                      No orders placed yet.
+                    </p>
+                  ) : (
+                    detailedStats.statusBreakdown.map(([status, count]) => (
+                      <div
+                        key={status}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F5F5F5] border border-neutral-200 text-xs"
+                      >
+                        <span className="font-semibold text-[#242424]">
+                          {status}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-white font-extrabold text-[#FC8019]">
+                          {count}
+                        </span>
+                      </div>
+                    ))
                   )}
                 </div>
               </div>
