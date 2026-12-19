@@ -149,6 +149,10 @@ function readStoredVans(): Van[] {
     ...v,
     approvalStatus: v.approvalStatus ?? 'Approved',
     location: v.location ?? v.currentLocation,
+    contactDetails: {
+      phone: v.contactDetails?.phone?.replace(/\s*\(Demo\)/gi, '') ?? '',
+      email: v.contactDetails?.email?.replace(/\.demo$/i, '.in') ?? '',
+    },
   }));
 }
 
@@ -170,7 +174,18 @@ function readStoredCalls(): CallRequest[] {
 function readStoredUsers(): User[] {
   const saved = readStorage<User[] | null>(STORAGE_KEYS.users, null);
   if (!Array.isArray(saved) || saved.length === 0) return INITIAL_USERS;
-  return saved;
+  return saved.map((u) => {
+    const cleanId = u.userId === 'student-nirma-demo' ? 'NU-STU-101' : u.userId;
+    return {
+      ...u,
+      id: cleanId,
+      userId: cleanId,
+      email: u.email
+        .replace(/@nirma\.demo$/i, '@nirmauni.ac.in')
+        .replace(/@snackstop\.demo$/i, '@snackstop.in'),
+      phone: u.phone?.replace(/\s*\(Demo\)/gi, ''),
+    };
+  });
 }
 
 function readStoredLocations(): ManagedCampusLocation[] {
@@ -229,9 +244,10 @@ export function SnackStopProvider({ children }: { children: ReactNode }) {
   });
 
   const [users, setUsers] = useState<User[]>(() => readStoredUsers());
-  const [activeStudentId, setActiveStudentId] = useState<string>(() =>
-    readStorage<string>(STORAGE_KEYS.activeStudentId, 'student-nirma-demo')
-  );
+  const [activeStudentId, setActiveStudentId] = useState<string>(() => {
+    const stored = readStorage<string>(STORAGE_KEYS.activeStudentId, 'NU-STU-101');
+    return stored === 'student-nirma-demo' ? 'NU-STU-101' : stored;
+  });
   const [locationId, setLocationId] = useState<string>(() => {
     const saved = readStorage<string>(
       STORAGE_KEYS.location,
@@ -1375,8 +1391,10 @@ export function SnackStopProvider({ children }: { children: ReactNode }) {
 
     const newOrder: Order = {
       ...baseOrder,
-      studentId: activeStudent?.userId ?? 'student-nirma-demo',
-      studentLabel: activeStudent?.name ?? 'Campus Student',
+      studentId: activeStudent?.userId ?? 'NU-STU-101',
+      studentLabel: activeStudent?.name
+        ? `${activeStudent.name} (${activeStudent.userId})`
+        : 'Aarav Mehta (NU-STU-101)',
     };
 
     const studentNotif = buildStatusNotification(newOrder);
@@ -1578,7 +1596,7 @@ export function SnackStopProvider({ children }: { children: ReactNode }) {
       const created = createCallRequestRecord({
         van: targetVan,
         requestedLocation,
-        studentId: activeStudent?.userId ?? 'student-nirma-demo',
+        studentId: activeStudent?.userId ?? 'NU-STU-101',
       });
 
       const opNotif = buildCallRequestNotification(created, 'operator');

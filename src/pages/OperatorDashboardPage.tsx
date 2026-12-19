@@ -516,7 +516,7 @@ export function OperatorDashboardPage() {
                   {currentVan.name}
                 </p>
                 <p className="text-[10px] text-neutral-500 truncate max-w-[140px]">
-                  {operatorSession.email}
+                  {operatorSession.email.replace(/\.demo$/i, '.in')}
                 </p>
               </div>
             </div>

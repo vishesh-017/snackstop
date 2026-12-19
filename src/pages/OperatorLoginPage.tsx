@@ -343,7 +343,7 @@ export function OperatorLoginPage() {
                     required
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    placeholder="partner@yourvan.demo"
+                    placeholder="partner@yourvan.in"
                     className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm text-[#242424] focus:outline-none focus:border-[#FC8019]"
                   />
                 </div>

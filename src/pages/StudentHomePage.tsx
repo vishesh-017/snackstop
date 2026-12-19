@@ -24,7 +24,7 @@ export function StudentHomePage() {
   const activeOrdersCount = orders.filter(
     (o) =>
       !o.isTestSample &&
-      o.studentId === (activeStudent?.userId ?? 'student-nirma-demo') &&
+      o.studentId === (activeStudent?.userId ?? 'NU-STU-101') &&
       o.currentStatus !== 'Completed' &&
       o.currentStatus !== 'Order Rejected' &&
       o.currentStatus !== 'Order Cancelled'

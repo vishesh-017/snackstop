@@ -68,7 +68,7 @@ export function StudentAuthPage() {
       orders.filter(
         (o) =>
           !o.isTestSample &&
-          o.studentId === (activeStudent?.userId ?? 'student-nirma-demo')
+          o.studentId === (activeStudent?.userId ?? 'NU-STU-101')
       ),
     [orders, activeStudent]
   );
@@ -76,7 +76,7 @@ export function StudentAuthPage() {
   const myCalls = useMemo(
     () =>
       callRequests.filter(
-        (r) => r.studentId === (activeStudent?.userId ?? 'student-nirma-demo')
+        (r) => r.studentId === (activeStudent?.userId ?? 'NU-STU-101')
       ),
     [callRequests, activeStudent]
   );

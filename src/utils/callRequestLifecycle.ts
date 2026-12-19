@@ -88,7 +88,7 @@ export function createCallRequestRecord(params: {
   return {
     id: requestId,
     requestId,
-    studentId: params.studentId ?? 'student-nirma-demo',
+    studentId: params.studentId ?? 'NU-STU-101',
     vanId: params.van.id,
     vanName: params.van.name,
     requestedLocation: params.requestedLocation,

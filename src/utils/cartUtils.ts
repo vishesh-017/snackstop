@@ -130,8 +130,8 @@ export function createOrderRecord(params: {
   return {
     id: orderId,
     orderId,
-    studentId: 'student-nirma-demo',
-    studentLabel: 'Campus Student (#NU-204)',
+    studentId: 'NU-STU-101',
+    studentLabel: 'Aarav Mehta (NU-STU-101)',
     pickupCode: generateDemoPickupCode(),
     vanId: params.van.id,
     vanName: params.van.name,

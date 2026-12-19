@@ -131,11 +131,22 @@ export function normalizeOrderRecord(raw: Partial<Order>): Order {
   const subtotal = Number(raw.subtotal ?? raw.totalAmount ?? 0);
   const totalAmount = Number(raw.totalAmount ?? subtotal);
 
+  const rawStudentId = String(raw.studentId ?? 'NU-STU-101');
+  const studentId =
+    rawStudentId === 'student-nirma-demo' ? 'NU-STU-101' : rawStudentId;
+  const studentLabel =
+    raw.studentLabel && raw.studentLabel !== 'student-nirma-demo'
+      ? raw.studentLabel
+      : studentId === 'NU-STU-101'
+        ? 'Aarav Mehta (NU-STU-101)'
+        : undefined;
+
   return {
     ...(raw as Order),
     id: orderId,
     orderId,
-    studentId: String(raw.studentId ?? 'student-nirma-demo'),
+    studentId,
+    ...(studentLabel ? { studentLabel } : {}),
     pickupTime: String(raw.pickupTime ?? raw.pickupSlot?.label ?? 'ASAP'),
     subtotal,
     totalAmount,

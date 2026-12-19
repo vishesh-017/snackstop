@@ -19,21 +19,21 @@ export function buildDevSampleOrders(): Order[] {
     status: Order['currentStatus'];
     studentId: string;
   }[] = [
-    { vanId: 'the-frankie-stop', productId: 'tfs-veg-frankie', qty: 3, daysAgo: 0, hour: 12, locationIdx: 0, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-nirma-demo' },
+    { vanId: 'the-frankie-stop', productId: 'tfs-veg-frankie', qty: 3, daysAgo: 0, hour: 12, locationIdx: 0, payment: 'UPI (Demo)', status: 'Completed', studentId: 'NU-STU-101' },
     { vanId: 'the-frankie-stop', productId: 'tfs-veg-frankie', qty: 2, daysAgo: 1, hour: 13, locationIdx: 0, payment: 'Pay at Pickup', status: 'Completed', studentId: 'student-riya-patel' },
     { vanId: 'the-frankie-stop', productId: 'tfs-veg-frankie', qty: 4, daysAgo: 2, hour: 12, locationIdx: 2, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-kabir-shah' },
-    { vanId: 'the-frankie-stop', productId: 'tfs-veg-frankie', qty: 2, daysAgo: 3, hour: 13, locationIdx: 0, payment: 'Cash at Pickup', status: 'Picked Up', studentId: 'student-nirma-demo' },
+    { vanId: 'the-frankie-stop', productId: 'tfs-veg-frankie', qty: 2, daysAgo: 3, hour: 13, locationIdx: 0, payment: 'Cash at Pickup', status: 'Picked Up', studentId: 'NU-STU-101' },
     { vanId: 'the-frankie-stop', productId: 'tfs-cheese-masala-frankie', qty: 2, daysAgo: 0, hour: 13, locationIdx: 0, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-riya-patel' },
     { vanId: 'the-frankie-stop', productId: 'tfs-cheese-masala-frankie', qty: 3, daysAgo: 1, hour: 18, locationIdx: 1, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-kabir-shah' },
-    { vanId: 'the-frankie-stop', productId: 'tfs-cheese-masala-frankie', qty: 2, daysAgo: 2, hour: 17, locationIdx: 1, payment: 'Pay at Pickup', status: 'Completed', studentId: 'student-nirma-demo' },
+    { vanId: 'the-frankie-stop', productId: 'tfs-cheese-masala-frankie', qty: 2, daysAgo: 2, hour: 17, locationIdx: 1, payment: 'Pay at Pickup', status: 'Completed', studentId: 'NU-STU-101' },
     { vanId: 'the-frankie-stop', productId: 'tfs-cold-coffee', qty: 3, daysAgo: 0, hour: 15, locationIdx: 2, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-riya-patel' },
-    { vanId: 'the-frankie-stop', productId: 'tfs-cold-coffee', qty: 2, daysAgo: 1, hour: 16, locationIdx: 2, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-nirma-demo' },
+    { vanId: 'the-frankie-stop', productId: 'tfs-cold-coffee', qty: 2, daysAgo: 1, hour: 16, locationIdx: 2, payment: 'UPI (Demo)', status: 'Completed', studentId: 'NU-STU-101' },
     { vanId: 'the-frankie-stop', productId: 'tfs-cold-coffee', qty: 3, daysAgo: 2, hour: 15, locationIdx: 0, payment: 'Pay at Pickup', status: 'Completed', studentId: 'student-kabir-shah' },
     { vanId: 'campus-bites', productId: 'cb-cheese-burger', qty: 2, daysAgo: 0, hour: 13, locationIdx: 2, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-kabir-shah' },
-    { vanId: 'campus-bites', productId: 'cb-cheese-burger', qty: 3, daysAgo: 1, hour: 14, locationIdx: 2, payment: 'Cash at Pickup', status: 'Completed', studentId: 'student-nirma-demo' },
+    { vanId: 'campus-bites', productId: 'cb-cheese-burger', qty: 3, daysAgo: 1, hour: 14, locationIdx: 2, payment: 'Cash at Pickup', status: 'Completed', studentId: 'NU-STU-101' },
     { vanId: 'campus-bites', productId: 'cb-cheese-burger', qty: 2, daysAgo: 3, hour: 13, locationIdx: 0, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-riya-patel' },
     { vanId: 'chai-and-crunch', productId: 'cc-samosa-chai-combo', qty: 4, daysAgo: 0, hour: 18, locationIdx: 1, payment: 'UPI (Demo)', status: 'Completed', studentId: 'student-riya-patel' },
-    { vanId: 'chai-and-crunch', productId: 'cc-samosa-chai-combo', qty: 3, daysAgo: 1, hour: 19, locationIdx: 1, payment: 'Pay at Pickup', status: 'Completed', studentId: 'student-nirma-demo' },
+    { vanId: 'chai-and-crunch', productId: 'cc-samosa-chai-combo', qty: 3, daysAgo: 1, hour: 19, locationIdx: 1, payment: 'Pay at Pickup', status: 'Completed', studentId: 'NU-STU-101' },
     { vanId: 'chai-and-crunch', productId: 'cc-samosa-chai-combo', qty: 3, daysAgo: 2, hour: 17, locationIdx: 1, payment: 'UPI (Demo)', status: 'Order Cancelled', studentId: 'student-kabir-shah' },
   ];
 
