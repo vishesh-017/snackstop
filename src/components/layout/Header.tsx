@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
   Check,
   ChevronDown,
   LogIn,
@@ -47,6 +48,13 @@ export function Header() {
   const isAdminRoute =
     routeLocation.pathname.startsWith('/admin') && Boolean(adminSession);
   const isPortalWorkspace = isOperatorRoute || isAdminRoute;
+  const isAuthRoute =
+    routeLocation.pathname === '/login' ||
+    routeLocation.pathname === '/register' ||
+    routeLocation.pathname === '/operator/login' ||
+    routeLocation.pathname === '/operator/register' ||
+    routeLocation.pathname === '/admin/login';
+  const hideStudentChrome = isPortalWorkspace || isAuthRoute;
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -131,6 +139,10 @@ export function Header() {
                   {isAdminRoute ? 'Super Admin Console' : 'Food Partner Console'}
                 </span>
               </div>
+            ) : isAuthRoute ? (
+              <span className="text-xs font-semibold text-neutral-500 hidden sm:inline">
+                Campus Portal Sign-In
+              </span>
             ) : (
               <div
                 className="relative min-w-0 flex-1 md:flex-initial"
@@ -215,7 +227,7 @@ export function Header() {
           </div>
 
           {/* Desktop Search Bar (Student mode only) */}
-          {!isPortalWorkspace && (
+          {!hideStudentChrome && (
             <div className="hidden md:flex flex-1 min-w-[260px] max-w-md lg:max-w-lg">
               <div className="relative w-full">
                 <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -262,6 +274,16 @@ export function Header() {
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>
               </button>
+            </div>
+          ) : isAuthRoute ? (
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-neutral-200 hover:border-[#FC8019] text-xs font-bold text-[#242424] transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#FC8019]" />
+                <span>Back to Home</span>
+              </Link>
             </div>
           ) : (
             <div className="flex items-center gap-1.5 lg:gap-2.5 shrink-0">
@@ -358,7 +380,7 @@ export function Header() {
         </div>
 
         {/* Mobile Search Bar (Student mode only) */}
-        {!isPortalWorkspace && (
+        {!hideStudentChrome && (
           <div className="md:hidden pb-3">
             <div className="relative">
               <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />

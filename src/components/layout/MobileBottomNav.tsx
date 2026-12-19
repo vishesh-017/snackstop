@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Home, ReceiptText, User } from 'lucide-react';
 import { useSnackStop } from '../../context/useSnackStop';
 
@@ -10,6 +10,15 @@ const MOBILE_NAV_ITEMS = [
 
 export function MobileBottomNav() {
   const { setRole } = useSnackStop();
+  const { pathname } = useLocation();
+
+  const hideBottomNav =
+    pathname === '/login' ||
+    pathname === '/register' ||
+    pathname.startsWith('/operator') ||
+    pathname.startsWith('/admin');
+
+  if (hideBottomNav) return null;
 
   return (
     <nav
