@@ -214,7 +214,7 @@ export function CartDrawer() {
                 </span>
               </div>
               <p className="text-[11px] text-neutral-500">
-                Illustrative demo prices • Zero extra fees or taxes
+                Campus menu prices • Zero extra fees or taxes
               </p>
             </div>
 

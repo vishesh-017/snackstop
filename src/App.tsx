@@ -6,6 +6,10 @@ import { useSnackStop } from './context/useSnackStop';
 import { MainLayout } from './components/layout/MainLayout';
 import { StudentHomePage } from './pages/StudentHomePage';
 
+const LandingPage = lazy(() =>
+  import('./pages/LandingPage').then((m) => ({ default: m.LandingPage }))
+);
+
 const VanMenuPage = lazy(() =>
   import('./pages/VanMenuPage').then((m) => ({ default: m.VanMenuPage }))
 );
@@ -110,14 +114,24 @@ function AdminEntryRedirect() {
 }
 
 export function AppRoutes() {
+  const { pathname } = useLocation();
+  const isLanding = pathname === '/';
+
   return (
     <>
       <ScrollToTop />
-      <MainLayout>
+      {isLanding ? (
         <Suspense fallback={<RouteLoadingFallback />}>
           <Routes>
-            <Route path="/" element={<StudentHomePage />} />
-            <Route path="/van/:vanId" element={<VanMenuPage />} />
+            <Route path="/" element={<LandingPage />} />
+          </Routes>
+        </Suspense>
+      ) : (
+        <MainLayout>
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <Routes>
+              <Route path="/explore" element={<StudentHomePage />} />
+              <Route path="/van/:vanId" element={<VanMenuPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route
               path="/order-confirmation/:orderId"
@@ -202,6 +216,7 @@ export function AppRoutes() {
           </Routes>
         </Suspense>
       </MainLayout>
+      )}
     </>
   );
 }

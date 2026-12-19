@@ -7,6 +7,7 @@ import {
   ShoppingBag,
   Truck,
   User,
+  LogIn,
   X,
   Check,
 } from 'lucide-react';
@@ -18,8 +19,6 @@ export function Header() {
   const {
     role,
     setRole,
-    operatorSession,
-    adminSession,
     platformConfig,
     activeStudent,
     studentSession,
@@ -49,20 +48,6 @@ export function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleRoleSwitch = (nextRole: 'student' | 'operator' | 'admin') => {
-    setRole(nextRole);
-    if (nextRole === 'operator') {
-      navigate(operatorSession ? '/operator/dashboard' : '/operator/login');
-    } else if (nextRole === 'admin') {
-      navigate(adminSession ? '/admin/dashboard' : '/admin/login');
-    } else if (
-      routeLocation.pathname.startsWith('/operator') ||
-      routeLocation.pathname.startsWith('/admin')
-    ) {
-      navigate('/');
-    }
-  };
-
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     if (routeLocation.pathname !== '/' && value.trim().length > 0) {
@@ -77,52 +62,11 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 min-h-9 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 min-w-0 flex-1">
             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#6B21A8]/10 text-[#6B21A8] shrink-0">
-              Prototype
+              Campus Live
             </span>
             <p className="text-[#242424]/80 font-medium truncate text-[11px] sm:text-xs">
               {BRAND_INFO.tagline}
             </p>
-          </div>
-
-          {/* Role Switcher: Student / Operator / Admin */}
-          <div
-            className="inline-flex items-center p-0.5 rounded-lg bg-white border border-neutral-200 shrink-0"
-            role="group"
-            aria-label="Switch experience role"
-          >
-            <button
-              type="button"
-              onClick={() => handleRoleSwitch('student')}
-              className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                role === 'student'
-                  ? 'bg-[#FC8019] text-white shadow-xs'
-                  : 'text-neutral-600 hover:text-[#242424]'
-              }`}
-            >
-              Student
-            </button>
-            <button
-              type="button"
-              onClick={() => handleRoleSwitch('operator')}
-              className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                role === 'operator'
-                  ? 'bg-[#242424] text-white shadow-xs'
-                  : 'text-neutral-600 hover:text-[#242424]'
-              }`}
-            >
-              Operator
-            </button>
-            <button
-              type="button"
-              onClick={() => handleRoleSwitch('admin')}
-              className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                role === 'admin'
-                  ? 'bg-[#6B21A8] text-white shadow-xs'
-                  : 'text-neutral-600 hover:text-[#242424]'
-              }`}
-            >
-              Admin
-            </button>
           </div>
         </div>
       </div>
@@ -338,25 +282,42 @@ export function Header() {
               </span>
             </button>
 
-            {/* Desktop Student Profile Link */}
-            <NavLink
-              to="/profile"
-              className={({ isActive }) =>
-                `hidden md:inline-flex items-center gap-2 p-1.5 2xl:px-3 2xl:py-2 rounded-xl text-sm font-semibold transition-colors ${
-                  isActive
-                    ? 'bg-[#242424] text-white'
-                    : 'text-[#242424] hover:bg-[#F5F5F5]'
-                }`
-              }
-              aria-label="Student profile"
-            >
-              <span className="w-7 h-7 rounded-full bg-[#FFF8F2] border border-[#FC8019]/30 text-[#FC8019] flex items-center justify-center">
-                <User className="w-4 h-4" />
-              </span>
-              <span className="hidden 2xl:inline">
-                {studentSession ? studentSession.name.split(' ')[0] : 'Student'}
-              </span>
-            </NavLink>
+            {/* Desktop Student Login / Profile Link */}
+            {studentSession ? (
+              <NavLink
+                to="/profile"
+                className={({ isActive }) =>
+                  `hidden md:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#242424] text-white'
+                      : 'text-[#242424] hover:bg-[#F5F5F5] border border-neutral-200'
+                  }`
+                }
+                aria-label="Student profile"
+              >
+                <span className="w-7 h-7 rounded-full bg-[#FFF8F2] border border-[#FC8019]/30 text-[#FC8019] flex items-center justify-center">
+                  <User className="w-4 h-4" />
+                </span>
+                <span className="max-w-[96px] truncate">
+                  {studentSession.name.split(' ')[0]}
+                </span>
+              </NavLink>
+            ) : (
+              <NavLink
+                to="/login"
+                className={({ isActive }) =>
+                  `hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap ${
+                    isActive
+                      ? 'bg-[#242424] text-white'
+                      : 'bg-[#FC8019] hover:bg-[#E56E0C] text-white shadow-xs'
+                  }`
+                }
+                aria-label="Student login"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Login</span>
+              </NavLink>
+            )}
           </div>
         </div>
 

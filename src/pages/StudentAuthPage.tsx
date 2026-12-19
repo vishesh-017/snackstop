@@ -12,37 +12,42 @@ import {
   Phone,
   ShieldAlert,
   ShieldCheck,
+  Truck,
   User as UserIcon,
   UserPlus,
 } from 'lucide-react';
 import { useSnackStop } from '../context/useSnackStop';
 import { getStatusBadgeStyle } from '../utils/orderLifecycle';
 
+type PortalRoleTab = 'student' | 'operator' | 'admin';
+
 export function StudentAuthPage() {
   const {
     users,
+    vans,
     activeStudent,
     studentSession,
     registerStudent,
     loginStudent,
     logoutStudent,
+    loginOperator,
+    loginAdmin,
     enabledCampusLocations,
     orders,
     callRequests,
-    backendMode,
   } = useSnackStop();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const initialTab: 'login' | 'register' =
-    location.pathname === '/register' ? 'register' : 'login';
-  const [tab, setTab] = useState<'login' | 'register'>(initialTab);
+  const [portalRole, setPortalRole] = useState<PortalRoleTab>('student');
+  const [tab, setTab] = useState<'login' | 'register'>(
+    location.pathname === '/register' ? 'register' : 'login'
+  );
 
-  // Login form
+  // Student Login form
   const [loginEmail, setLoginEmail] = useState<string>('');
-  const [showForgotNote, setShowForgotNote] = useState<boolean>(false);
 
-  // Register form
+  // Student Register form
   const [regName, setRegName] = useState<string>('');
   const [regEmail, setRegEmail] = useState<string>('');
   const [regPhone, setRegPhone] = useState<string>('');
@@ -53,7 +58,7 @@ export function StudentAuthPage() {
   const [error, setError] = useState<string>('');
   const [notice, setNotice] = useState<string>('');
 
-  const demoStudents = useMemo(
+  const quickStudents = useMemo(
     () => users.filter((u) => u.role === 'student').slice(0, 4),
     [users]
   );
@@ -61,7 +66,9 @@ export function StudentAuthPage() {
   const myOrders = useMemo(
     () =>
       orders.filter(
-        (o) => !o.isTestSample && o.studentId === (activeStudent?.userId ?? 'student-nirma-demo')
+        (o) =>
+          !o.isTestSample &&
+          o.studentId === (activeStudent?.userId ?? 'student-nirma-demo')
       ),
     [orders, activeStudent]
   );
@@ -74,7 +81,7 @@ export function StudentAuthPage() {
     [callRequests, activeStudent]
   );
 
-  const handleLogin = (e: FormEvent) => {
+  const handleStudentLogin = (e: FormEvent) => {
     e.preventDefault();
     setError('');
     setNotice('');
@@ -84,6 +91,40 @@ export function StudentAuthPage() {
       return;
     }
     setNotice(`Signed in as ${res.user?.name ?? 'Student'}.`);
+  };
+
+  const handleOneClickStudent = (email: string) => {
+    setError('');
+    setNotice('');
+    const res = loginStudent({ email });
+    if (!res.ok) {
+      setError(res.error ?? 'Could not sign in.');
+      return;
+    }
+    navigate('/');
+  };
+
+  const handleOneClickOperator = (vanId: string) => {
+    setError('');
+    const van = vans.find((v) => v.id === vanId) ?? vans[0];
+    const res = loginOperator({
+      email: van?.contactDetails?.email ?? 'partner@snackstop.in',
+      partnerName: `${van?.name ?? 'SnackStop'} Partner`,
+      vanId: van.id,
+    });
+    if (!res.ok) {
+      setError(res.error ?? 'Could not sign in as operator.');
+      return;
+    }
+    navigate('/operator/dashboard');
+  };
+
+  const handleOneClickAdmin = () => {
+    loginAdmin({
+      email: 'superadmin@snackstop.in',
+      name: 'SnackStop Super Admin',
+    });
+    navigate('/admin/dashboard');
   };
 
   const handleRegister = (e: FormEvent) => {
@@ -100,7 +141,9 @@ export function StudentAuthPage() {
       setError(res.error ?? 'Could not complete registration.');
       return;
     }
-    setNotice(`Welcome to SnackStop, ${res.user?.name}! Your campus account is active.`);
+    setNotice(
+      `Welcome to SnackStop, ${res.user?.name}! Your campus account is active.`
+    );
     setRegName('');
     setRegEmail('');
     setRegPhone('');
@@ -115,24 +158,70 @@ export function StudentAuthPage() {
           <div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF8F2] border border-[#FC8019]/25 text-[#FC8019] text-[11px] font-bold uppercase tracking-wider">
               <UserIcon className="w-3.5 h-3.5" />
-              Student Account &amp; Profile
+              SnackStop Account &amp; Portals
             </span>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#242424] mt-2">
-              {studentSession ? `Hi, ${studentSession.name}` : 'Campus Student Account'}
+              {studentSession
+                ? `Hi, ${studentSession.name}`
+                : 'Sign in to Swiggy SnackStop'}
             </h1>
             <p className="text-xs sm:text-sm text-neutral-600 mt-1">
-              Manage your campus pickup zone, track your orders, or switch demo student profiles.
+              One-click sign-in for Students, Food Van Operators, and Super
+              Admins.
             </p>
           </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-neutral-200 text-xs font-semibold text-neutral-700 self-start sm:self-auto">
-            <ShieldCheck className="w-4 h-4 text-[#FC8019]" />
-            Persistence:{' '}
-            <span className="text-[#242424] font-bold">
-              {backendMode === 'supabase' ? 'Supabase Connected' : 'Local Demo Mode'}
-            </span>
-          </div>
         </div>
+
+        {/* Role Portal Selector */}
+        {!studentSession && (
+          <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-neutral-200 shadow-2xs">
+            <button
+              type="button"
+              onClick={() => {
+                setPortalRole('student');
+                setError('');
+              }}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                portalRole === 'student'
+                  ? 'bg-[#FC8019] text-white shadow-xs'
+                  : 'text-neutral-600 hover:bg-[#F5F5F5]'
+              }`}
+            >
+              <UserIcon className="w-4 h-4" />
+              Student
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPortalRole('operator');
+                setError('');
+              }}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                portalRole === 'operator'
+                  ? 'bg-[#242424] text-white shadow-xs'
+                  : 'text-neutral-600 hover:bg-[#F5F5F5]'
+              }`}
+            >
+              <Truck className="w-4 h-4" />
+              Food Van Operator
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPortalRole('admin');
+                setError('');
+              }}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                portalRole === 'admin'
+                  ? 'bg-[#6B21A8] text-white shadow-xs'
+                  : 'text-neutral-600 hover:bg-[#F5F5F5]'
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4" />
+              Super Admin
+            </button>
+          </div>
+        )}
 
         {isSuspended && (
           <div
@@ -144,7 +233,8 @@ export function StudentAuthPage() {
               <p className="font-bold">Account Suspended by Platform Admin</p>
               <p className="text-xs mt-0.5">
                 Placing new orders and Call the Van requests are blocked for{' '}
-                <strong>{activeStudent?.email}</strong>. Historical orders remain visible below.
+                <strong>{activeStudent?.email}</strong>. Historical orders
+                remain visible below.
               </p>
             </div>
           </div>
@@ -184,7 +274,9 @@ export function StudentAuthPage() {
                       <h2 className="font-display text-lg font-extrabold text-[#242424]">
                         {studentSession.name}
                       </h2>
-                      <p className="text-xs text-neutral-500">{studentSession.email}</p>
+                      <p className="text-xs text-neutral-500">
+                        {studentSession.email}
+                      </p>
                     </div>
                   </div>
                   <span
@@ -205,7 +297,8 @@ export function StudentAuthPage() {
                       Campus Zone
                     </span>
                     <span className="font-semibold text-[#242424]">
-                      {activeStudent?.campusZone ?? 'Nirma University, Main Gate'}
+                      {activeStudent?.campusZone ??
+                        'Nirma University, Main Gate'}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
@@ -237,6 +330,96 @@ export function StudentAuthPage() {
                     <LogOut className="w-3.5 h-3.5" />
                     Sign Out
                   </button>
+                </div>
+              </div>
+            ) : portalRole === 'operator' ? (
+              <div className="p-6 space-y-4">
+                <div>
+                  <h2 className="font-display text-lg font-extrabold text-[#242424]">
+                    One-Click Partner Sign-In
+                  </h2>
+                  <p className="text-xs text-neutral-500 mt-0.5">
+                    Select a campus food van to open its Operator Dashboard
+                    instantly.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {vans.slice(0, 4).map((van) => (
+                    <button
+                      key={van.id}
+                      type="button"
+                      onClick={() => handleOneClickOperator(van.id)}
+                      className="w-full flex items-center justify-between gap-3 p-3 rounded-xl border border-neutral-200 hover:border-[#FC8019] hover:bg-[#FFF8F2]/60 text-left transition-colors cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-[#242424] truncate">
+                          {van.name}
+                        </p>
+                        <p className="text-xs text-neutral-500 truncate">
+                          {van.currentLocation} · {van.availability}
+                        </p>
+                      </div>
+                      <span className="shrink-0 px-3 py-1.5 rounded-lg bg-[#242424] text-white text-xs font-bold">
+                        Open →
+                      </span>
+                    </button>
+                  ))}
+                </div>
+
+                {error && (
+                  <p
+                    role="alert"
+                    className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 flex items-center gap-2"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    {error}
+                  </p>
+                )}
+
+                <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-xs">
+                  <Link
+                    to="/operator/login"
+                    className="font-semibold text-neutral-600 hover:text-[#242424]"
+                  >
+                    Use email &amp; password
+                  </Link>
+                  <Link
+                    to="/operator/register"
+                    className="font-bold text-[#FC8019] hover:underline"
+                  >
+                    Register New Van →
+                  </Link>
+                </div>
+              </div>
+            ) : portalRole === 'admin' ? (
+              <div className="p-6 space-y-4">
+                <div>
+                  <h2 className="font-display text-lg font-extrabold text-[#242424]">
+                    Super Admin Command Centre
+                  </h2>
+                  <p className="text-xs text-neutral-500 mt-0.5">
+                    Manage students, food van partners, central menus, orders,
+                    audit logs, and SnackStop Intelligence.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleOneClickAdmin}
+                  className="w-full py-3 px-4 rounded-xl bg-[#6B21A8] hover:bg-[#581C87] text-white text-sm font-bold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  One-Click Sign In as Super Admin
+                </button>
+
+                <div className="pt-2 border-t border-neutral-100 text-center">
+                  <Link
+                    to="/admin/login"
+                    className="text-xs font-semibold text-neutral-600 hover:text-[#242424]"
+                  >
+                    Or sign in with admin credentials →
+                  </Link>
                 </div>
               </div>
             ) : (
@@ -275,7 +458,33 @@ export function StudentAuthPage() {
                 </div>
 
                 {tab === 'login' ? (
-                  <form onSubmit={handleLogin} className="p-6 space-y-4">
+                  <form onSubmit={handleStudentLogin} className="p-6 space-y-4">
+                    <div className="space-y-2">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                        One-Click Student Sign-In
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {quickStudents.map((stu) => (
+                          <button
+                            key={stu.userId}
+                            type="button"
+                            onClick={() => handleOneClickStudent(stu.email)}
+                            className="px-3 py-1.5 rounded-xl border border-[#FC8019]/30 bg-[#FFF8F2] hover:bg-[#FC8019] hover:text-white text-xs font-bold text-[#242424] transition-colors cursor-pointer"
+                          >
+                            {stu.name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="relative flex items-center py-1">
+                      <div className="flex-grow border-t border-neutral-200" />
+                      <span className="shrink mx-3 text-[11px] font-semibold text-neutral-400">
+                        or sign in with email
+                      </span>
+                      <div className="flex-grow border-t border-neutral-200" />
+                    </div>
+
                     <div className="space-y-1.5">
                       <label
                         htmlFor="student-login-email"
@@ -291,31 +500,11 @@ export function StudentAuthPage() {
                           required
                           value={loginEmail}
                           onChange={(e) => setLoginEmail(e.target.value)}
-                          placeholder="aarav.patel@nirmauni.ac.in"
+                          placeholder="aarav.mehta@nirmauni.ac.in"
                           className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm text-[#242424] focus:outline-none focus:border-[#FC8019]"
                         />
                       </div>
                     </div>
-
-                    <div className="flex items-center justify-between text-xs">
-                      <button
-                        type="button"
-                        onClick={() => setShowForgotNote((v) => !v)}
-                        className="font-semibold text-[#FC8019] hover:underline cursor-pointer"
-                      >
-                        Forgot password?
-                      </button>
-                      <span className="text-neutral-400">
-                        {backendMode === 'supabase' ? 'Supabase Auth' : 'Demo Profile Auth'}
-                      </span>
-                    </div>
-
-                    {showForgotNote && (
-                      <p className="rounded-xl bg-[#FFF8F2] border border-[#FC8019]/25 p-3 text-xs text-neutral-700">
-                        In local demo mode, select any campus student email below or register a new
-                        account without a password.
-                      </p>
-                    )}
 
                     {error && (
                       <p
@@ -333,27 +522,6 @@ export function StudentAuthPage() {
                     >
                       Sign In as Student
                     </button>
-
-                    <div className="pt-2 border-t border-neutral-100 space-y-2">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
-                        Quick Demo Student Accounts
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {demoStudents.map((stu) => (
-                          <button
-                            key={stu.userId}
-                            type="button"
-                            onClick={() => {
-                              setLoginEmail(stu.email);
-                              setError('');
-                            }}
-                            className="px-2.5 py-1 rounded-lg border border-neutral-200 bg-[#F5F5F5] hover:border-[#FC8019] text-[11px] font-semibold text-[#242424] cursor-pointer"
-                          >
-                            {stu.name}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
                   </form>
                 ) : (
                   <form onSubmit={handleRegister} className="p-6 space-y-4">
@@ -457,16 +625,17 @@ export function StudentAuthPage() {
             )}
           </div>
 
-          {/* Right: Active Student Recent Orders & Call Requests */}
+          {/* Right: Active Student Recent Orders & Partner CTA */}
           <div className="lg:col-span-7 space-y-5">
             <div className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="font-display text-base sm:text-lg font-extrabold text-[#242424]">
-                    Recent Orders ({activeStudent?.name ?? 'Guest Demo'})
+                    Recent Orders ({activeStudent?.name ?? 'Guest'})
                   </h2>
                   <p className="text-xs text-neutral-500">
-                    Click any order to view live preparation milestones and pickup code.
+                    Click any order to view live preparation milestones and
+                    pickup code.
                   </p>
                 </div>
                 <Link
@@ -479,9 +648,12 @@ export function StudentAuthPage() {
 
               {myOrders.length === 0 ? (
                 <div className="rounded-xl bg-[#F5F5F5] p-6 text-center space-y-2">
-                  <p className="text-sm font-bold text-[#242424]">No orders placed yet</p>
+                  <p className="text-sm font-bold text-[#242424]">
+                    No orders placed yet
+                  </p>
                   <p className="text-xs text-neutral-500">
-                    Discover nearby campus food vans and place a preorder pickup order.
+                    Discover nearby campus food vans and place a preorder pickup
+                    order.
                   </p>
                   <Link
                     to="/"
@@ -512,8 +684,12 @@ export function StudentAuthPage() {
                           </span>
                         </div>
                         <p className="text-xs text-neutral-600 mt-1">
-                          {order.vanName} · {order.items.reduce((s, i) => s + i.quantity, 0)} items ·{' '}
-                          <strong className="text-[#242424]">₹{order.totalAmount}</strong>
+                          {order.vanName} ·{' '}
+                          {order.items.reduce((s, i) => s + i.quantity, 0)}{' '}
+                          items ·{' '}
+                          <strong className="text-[#242424]">
+                            ₹{order.totalAmount}
+                          </strong>
                         </p>
                       </div>
                       <span className="text-xs font-bold text-[#FC8019] shrink-0">
@@ -531,7 +707,8 @@ export function StudentAuthPage() {
                   Run a food van near campus?
                 </h3>
                 <p className="text-xs text-neutral-600 mt-0.5">
-                  Register your van partner account for Super Admin review and start receiving preorders.
+                  Register your van partner account for Super Admin review and
+                  start receiving preorders.
                 </p>
               </div>
               <Link

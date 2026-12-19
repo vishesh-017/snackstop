@@ -106,23 +106,25 @@ export function Footer() {
                   to="/orders"
                   className="hover:text-[#FC8019] transition-colors"
                 >
-                  Track demo orders
+                  Track your orders
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Demo Mode Disclaimer */}
+        {/* Campus Network Info */}
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-neutral-400">
           <div className="flex items-start sm:items-center gap-2.5 max-w-3xl">
             <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-white/10 text-[#FC8019] font-semibold shrink-0">
-              Demo Mode
+              Swiggy SnackStop
             </span>
-            <p className="leading-relaxed">{BRAND_INFO.disclaimer}</p>
+            <p className="leading-relaxed">
+              Campus mobile food retail &amp; pickup platform connecting students with local food vans.
+            </p>
           </div>
           <p className="shrink-0 text-neutral-500">
-            Stage 1 • Student Home Prototype
+            Swiggy Food for Thought 2.0
           </p>
         </div>
       </div>

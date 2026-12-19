@@ -44,7 +44,7 @@ export function StudentFavouritesSection() {
             </button>
           ) : (
             <p className="text-xs sm:text-sm text-neutral-500">
-              Illustrative demo prices • Pure veg options
+              Campus-friendly prices • Pure veg options
             </p>
           )}
         </div>

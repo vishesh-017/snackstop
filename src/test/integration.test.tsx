@@ -35,8 +35,14 @@ describe('Swiggy SnackStop End-to-End Integration', () => {
       await screen.findByText(/Welcome to SnackStop, Rohan Mehta/i)
     ).toBeInTheDocument();
 
-    // 2. Navigate to The Frankie Stop menu via Browse Vans button
+    // 2. Navigate to Student Home (/explore) & open The Frankie Stop menu
     fireEvent.click(screen.getByRole('button', { name: /Browse Vans/i }));
+    const exploreVansLinks = await screen.findAllByRole(
+      'link',
+      { name: /Explore Campus Vans|Explore Vans|Order Food/i },
+      { timeout: 5000 }
+    );
+    fireEvent.click(exploreVansLinks[0]);
     const frankieMenus = await screen.findAllByRole(
       'link',
       { name: /View Menu/i },
@@ -48,7 +54,7 @@ describe('Swiggy SnackStop End-to-End Integration', () => {
     const vegFrankieImg = await screen.findByRole(
       'button',
       { name: /Inspect Veg Frankie/i },
-      { timeout: 5000 }
+      { timeout: 10000 }
     );
     fireEvent.click(vegFrankieImg);
 
@@ -112,16 +118,14 @@ describe('Swiggy SnackStop End-to-End Integration', () => {
     expect(storedOrders[0].currentStatus).toBe('Order Placed');
     const createdPickupCode = storedOrders[0].pickupCode;
 
-    // 7. Switch to Operator Portal & log in
-    fireEvent.click(screen.getByRole('button', { name: /^Operator$/i }));
-    const fillDemoOp = await screen.findByRole(
-      'button',
-      { name: /Fill Demo Partner Details/i },
-      { timeout: 5000 }
-    );
-    fireEvent.click(fillDemoOp);
+    // 7. Navigate to Login Hub -> Sign Out Student -> One-Click Operator Sign-In
+    fireEvent.click(screen.getByRole('link', { name: /Student profile/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /Sign Out/i }));
     fireEvent.click(
-      screen.getByRole('button', { name: /Login to Operator Dashboard/i })
+      await screen.findByRole('button', { name: /Food Van Operator/i })
+    );
+    fireEvent.click(
+      await screen.findByRole('button', { name: /The Frankie Stop/i })
     );
 
     expect(

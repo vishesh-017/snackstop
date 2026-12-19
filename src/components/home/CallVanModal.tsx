@@ -196,7 +196,7 @@ export function CallVanModal({ van, onClose }: CallVanModalProps) {
                 <Clock className="w-4 h-4 text-[#FC8019] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-[#242424]">
-                    Estimated Operator Response: 5–10 mins (Demo)
+                    Estimated Operator Response: 5–10 mins
                   </p>
                   <p className="mt-0.5">
                     Status updates (Accepted, On the Way, Arrived) are sent
